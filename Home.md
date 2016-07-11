@@ -1,6 +1,6 @@
 # Background
 
-![](http://assets.amuniversal.com/e6f8ca603cf7012f2fd000163e41dd5b)Nirvana aims to produce software for clinical grade annotation of genomic variants. It can be run as a stand-alone package or be integrated into larger software tools that require variant annotation.
+![](http://assets.amuniversal.com/e6f8ca603cf7012f2fd000163e41dd5b | width=256)Nirvana aims to produce software for clinical grade annotation of genomic variants. It can be run as a stand-alone package or be integrated into larger software tools that require variant annotation.
 The input to Nirvana are VCFs and the output are VCFs with some annotation in the INFO field as well as a JSON representation of all annotation and sample information (as extracted from the VCF).
 The software is being developed under a rigorous SDLC and testing process to ensure accuracy of the results and enable embedding in other software with regulatory needs. Scope and high level design is outlined here.
 Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
