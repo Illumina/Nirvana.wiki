@@ -1,6 +1,6 @@
 # Nirvana Variant Annotator
 
-<img src="http://assets.amuniversal.com/e6f8ca603cf7012f2fd000163e41dd5b" width="256" align="left" style="margin: 0px 10px 10px 0px" />
+<img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" width="256" style="float: left; margin: 0px 10px 10px 0px" />
 
 Nirvana provides clinical-grade annotation of genomic variants (SNVs, MNVs, insertions, deletions, indels, and SVs (including CNVs). It can be run as a stand-alone package or integrated into larger software tools that require variant annotation.
 
