@@ -14,9 +14,16 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 
 ## What does Nirvana annotate?
 
-For **each alternate allele** in a variant, we annotate:
+<table>
+<tr><th colspan="2"><img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaConsequences.png" style="max-width:850px;" /></th></tr>
+<tr><th>For **each alternate allele**:</th><th>For **each sample**:</th></tr>
+<tr><td style="vertical-align: top;">
 
-* positional information (chromosome & position)
+* positional information
+	* chromosome & position
+	* cDNA
+	* CDS
+	* protein
 * allelic information
 	* reference & alternate alleles
 	* ancestral allele
@@ -27,33 +34,13 @@ For **each alternate allele** in a variant, we annotate:
 	* protein
 	* gene
 	* HGNC gene symbols
-* positions
-	* cDNA
-	* CDS
-	* protein
 * consequence (sequence ontology)
 * variant type (e.g. SNV, MNV, indel, etc.)
 * regulatory regions
 * protein function prediction (SIFT & PolyPhen)
 * affected introns & exons
 * HGVS coding and protein nomenclature
-
-In addition we include data from the following **external data sources**:
-
-* dbSNP
-	* rsID
-* 1000 Genomes Project
-	* allele count, number, and frequency for all super-populations
-* EVS
-	* allele frequency for the global, European, and African populations
-* ExAC
-	* allele count, number, and frequency for all populations
-* phyloP conservation score
-* ClinVar
-* COSMIC
-* DGV
-
-For **each sample** at a given variant position, we annotate:
+</td><td style="vertical-align: top;">
 
 * genotype
 * genotype quality
@@ -62,6 +49,19 @@ For **each sample** at a given variant position, we annotate:
 * variant frequency
 * copy number (when using CANVAS)
 * exhibits loss of heterozygosity (when using CANVAS)
+</td></tr>
+</table>
+
+In addition we include data from the following **external data sources**:
+
+* dbSNP
+* 1000 Genomes Project
+* EVS
+* ExAC
+* phyloP conservation score
+* ClinVar
+* COSMIC
+* DGV
 
 ## Licensing
 
