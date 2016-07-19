@@ -1,6 +1,6 @@
 # Nirvana Variant Annotator
 
-<img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" width="256" style="float: left; margin: 0px 10px 10px 0px" />
+<img align="right" src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" width="256" />
 
 Nirvana provides clinical-grade annotation of genomic variants (SNVs, MNVs, insertions, deletions, indels, and SVs (including CNVs). It can be run as a stand-alone package or integrated into larger software tools that require variant annotation.
 
@@ -16,52 +16,65 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 
 <table>
 <tr><th colspan="2"><img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaConsequences.png" style="max-width:850px;" /></th></tr>
-<tr><th>For **each alternate allele**:</th><th>For **each sample**:</th></tr>
+<tr><th>For each alternate allele:</th><th>For each sample:</th></tr>
 <tr><td style="vertical-align: top;">
-
-* positional information
-	* chromosome & position
-	* cDNA
-	* CDS
-	* protein
-* allelic information
-	* reference & alternate alleles
-	* ancestral allele
-	* global minor allele & frequency
-	* flag if this is a reference minor allele
-* identifiers
-	* transcript
-	* protein
-	* gene
-	* HGNC gene symbols
-* consequence (sequence ontology)
-* variant type (e.g. SNV, MNV, indel, etc.)
-* regulatory regions
-* protein function prediction (SIFT & PolyPhen)
-* affected introns & exons
-* HGVS coding and protein nomenclature
+<ul>
+<li>positional information</li>
+<ul>
+<li>chromosome & position</li>
+<li>cDNA</li>
+<li>CDS</li>
+<li>protein</li>
+</ul>
+<li style="margin-top: 20px;">allelic information</li>
+<ul>
+<li>reference & alternate alleles</li>
+<li>ancestral allele</li>
+<li>global minor allele & frequency</li>
+<li>flag if this is a reference minor allele</li>
+</ul>
+<li style="margin-top: 20px;">identifiers</li>
+<ul>
+<li>transcript</li>
+<li>protein</li>
+<li>gene</li>
+<li>HGNC gene symbols</li>
+</ul>
+<li style="margin-top: 20px;">consequence (sequence ontology)</li>
+<li>variant type (e.g. SNV, MNV, indel, etc.)</li>
+<li>regulatory regions</li>
+<li>protein function prediction (SIFT & PolyPhen)</li>
+<li>affected introns & exons</li>
+<li>HGVS coding and protein nomenclature</li>
+</ul>
 </td><td style="vertical-align: top;">
-
-* genotype
-* genotype quality
-* allele depths
-* total depth
-* variant frequency
-* copy number (when using CANVAS)
-* exhibits loss of heterozygosity (when using CANVAS)
+<ul>
+<li>genotype</li>
+<li>genotype quality</li>
+<li>allele depths</li>
+<li>total depth</li>
+<li>variant frequency</li>
+<li style="margin-top: 20px;">Using the CANVAS CNV caller:</li>
+<ul>
+<li>copy number</li>
+<li>loss of heterozygosity</li>
+</ul>
+</ul>
 </td></tr>
 </table>
 
 In addition we include data from the following **external data sources**:
 
-* dbSNP
-* 1000 Genomes Project
-* EVS
-* ExAC
-* phyloP conservation score
-* ClinVar
-* COSMIC
-* DGV
+<ul>
+<li>dbSNP</li>
+<li>1000 Genomes Project</li>
+<li>EVS</li>
+<li>ExAC</li>
+<li>phyloP conservation score</li>
+<li>ClinVar</li>
+<li>COSMIC</li>
+<li>DGV</li>
+</ul>
 
 ## Licensing
 
@@ -80,3 +93,10 @@ For linux users, it is recommended to start from the most recent binary distribu
 ## Nirvana Code Development
 
 For Nirvana code development and debugging details, see the [Nirvana developer guide](Developer-Guide.md). This includes details on Nirvana's development protocols, special build instructions, and internal documentation details.
+
+## Development Team
+
+| <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> |
+| :---------------: |:--------------:| :--------:|:--------------:|
+| Michael Strömberg | Rajat Roy      | Yu Jiang  | Julien Lajugie |
+| Project Lead      | Lead Developer | Developer | Lead Tester    |
