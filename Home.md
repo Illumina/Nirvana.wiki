@@ -17,7 +17,7 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 <table>
 <tr><th colspan="2"><img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaConsequences.png" style="max-width:850px;" /></th></tr>
 <tr><th>For each alternate allele:</th><th>For each sample:</th></tr>
-<tr><td style="vertical-align: top;">
+<tr><td valign="top">
 <ul>
 <li>positional information</li>
 <ul>
@@ -47,7 +47,7 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 <li>affected introns & exons</li>
 <li>HGVS coding and protein nomenclature</li>
 </ul>
-</td><td style="vertical-align: top;">
+</td><td valign="top">
 <ul>
 <li>genotype</li>
 <li>genotype quality</li>
@@ -96,7 +96,7 @@ For Nirvana code development and debugging details, see the [Nirvana developer g
 
 ## Development Team
 
-| <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/NirvanaCartoon.png" height="180" /> |
-| :---------------: |:--------------:| :--------:|:--------------:|
-| Michael Strömberg | Rajat Roy      | Yu Jiang  | Julien Lajugie |
-| Project Lead      | Lead Developer | Developer | Lead Tester    |
+| <img src="https://github.com/Illumina/Nirvana/wiki/images/Michael.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Rajat.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Yu.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Julien.jpg" height="180" /> |
+| :-------------------: |:----------------:| :-----------:|:------------------:|
+| **Michael Strömberg** | **Rajat Roy**    | **Yu Jiang** | **Julien Lajugie** |
+| _Project Lead_        | _Lead Developer_ | _Developer_  | _Lead Tester_      |
