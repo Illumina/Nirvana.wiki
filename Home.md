@@ -76,6 +76,15 @@ In addition we include data from the following **external data sources**:
 <li>DGV</li>
 </ul>
 
+## Common Links
+
+| Link             | Description                                          |
+| -----------------| -----------------------------------------------------|
+| Getting Started  | Everything you need to know about using Nirvana      |
+| Release Notes    | Release notes for each build                         |
+| Design Documents | Documentation on output file formats, etc.           |
+| Developer Guide  | Development protocols and special build instructions |
+
 ## Licensing
 
 ### Code
@@ -85,14 +94,6 @@ Nirvana source code is provided under the [GPLv3](https://github.com/Illumina/Ni
 ### Data
 
 The data used by Nirvana is largely publicly available, however some data sources have special restrictions on use by non-academic entities. 
-
-## Getting Started
-
-For linux users, it is recommended to start from the most recent binary distribution on the Manta releases page, this distribution can be unpacked, moved to any convenient directory and tested by running a small demo included with the release distribution. Manta can also be installed and run on OS X. Please see the installation instructions for full build and installation details of all supported cases.
-
-## Nirvana Code Development
-
-For Nirvana code development and debugging details, see the [Nirvana developer guide](Developer-Guide.md). This includes details on Nirvana's development protocols, special build instructions, and internal documentation details.
 
 ## Development Team
 
