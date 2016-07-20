@@ -1,5 +1,3 @@
-# Nirvana Developer Guide
-
 This guide provides:
 * protocols for contributing new or modified methods
 * high-level architectural documentation
