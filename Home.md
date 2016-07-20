@@ -97,7 +97,7 @@ The data used by Nirvana is largely publicly available, however some data source
 
 ## Development Team
 
-| <img src="https://github.com/Illumina/Nirvana/wiki/images/Michael.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Rajat.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Yu.jpg" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Julien.jpg" height="180" /> |
+| <img src="https://github.com/Illumina/Nirvana/wiki/images/Michael.jpg" width="173" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Rajat.jpg" width="180" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Yu.jpg" width="180" height="180" /> | <img src="https://github.com/Illumina/Nirvana/wiki/images/Julien.jpg" width="180" height="180" /> |
 | :-------------------: |:----------------:| :-----------:|:------------------:|
 | **[Michael Strömberg](https://www.linkedin.com/in/michaelstromberg)** | **[Rajat Shuvro Roy](https://www.linkedin.com/in/rajatshuvro)**    | **[Yu Jiang](https://www.linkedin.com/in/yu-jiang-87a06b3a)** | **[Julien Lajugie](https://www.linkedin.com/in/julienlajugie)** |
 | _Project Lead_        | _Lead Developer_ | _Developer_  | _Lead Tester_      |
