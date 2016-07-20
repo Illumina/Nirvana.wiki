@@ -12,6 +12,15 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 
 <br clear=left>
 
+## Table of Contents
+
+| Link                                                                          | Description                                          |
+| ------------------------------------------------------------------------------| -----------------------------------------------------|
+| [Getting Started](https://github.com/Illumina/Nirvana/wiki/Getting-Started)   | Everything you need to know about using Nirvana      |
+| [Release Notes](https://github.com/Illumina/Nirvana/wiki/Release-Notes)       | Release notes for each build                         |
+| [Design Documents](https://github.com/Illumina/Nirvana/wiki/Design-Documents) | Documentation on output file formats, etc.           |
+| [Developer Guide](https://github.com/Illumina/Nirvana/wiki/Developer-Guide)   | Development protocols and special build instructions |
+
 ## What does Nirvana annotate?
 
 <table>
@@ -76,15 +85,6 @@ In addition we include data from the following **external data sources**:
 <li>DGV</li>
 </ul>
 
-## Common Links
-
-| Link                                                                          | Description                                          |
-| ------------------------------------------------------------------------------| -----------------------------------------------------|
-| [Getting Started](https://github.com/Illumina/Nirvana/wiki/Getting-Started)   | Everything you need to know about using Nirvana      |
-| [Release Notes](https://github.com/Illumina/Nirvana/wiki/Release-Notes)       | Release notes for each build                         |
-| [Design Documents](https://github.com/Illumina/Nirvana/wiki/Design-Documents) | Documentation on output file formats, etc.           |
-| [Developer Guide](https://github.com/Illumina/Nirvana/wiki/Developer-Guide)   | Development protocols and special build instructions |
-
 ## Licensing
 
 ### Code
@@ -95,7 +95,7 @@ Nirvana source code is provided under the [GPLv3](https://github.com/Illumina/Ni
 
 The data used by Nirvana is largely publicly available, however some data sources have special restrictions on use by non-academic entities. 
 
-## Development Team
+## Team Members
 
 | [[images/Michael.jpg]] | [[images/Rajat.jpg]] | [[images/Yu.jpg]] | [[images/Julien.jpg]] |
 | :-------------------: |:----------------:| :-----------:|:------------------:|
