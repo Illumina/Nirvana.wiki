@@ -11,8 +11,10 @@ In the following command-line, we're specifying a number of items:
 | -o   | NA12878                                           | The output file stub<br />(e.g. NA12878.json.gz, NA12878.vcf.gz, etc,) |
 
 ```
-mono Releases/latest/Nirvana.exe -d Cache/latest/GRCh37/Ensembl/84 --sd SupplementaryDatabase/latest/GRCh37 \
-     -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat -i Data/NA12878/NA12878.vcf -o NA12878
+mono Releases/latest/Nirvana.exe -d Cache/latest/GRCh37/Ensembl/84 \
+     --sd SupplementaryDatabase/latest/GRCh37 \
+     -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
+     -i Data/NA12878/NA12878.vcf -o NA12878
   
 ---------------------------------------------------------------------------
 Nirvana                                             (c) 2015 Illumina, Inc.
