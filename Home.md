@@ -78,12 +78,12 @@ In addition we include data from the following **external data sources**:
 
 ## Common Links
 
-| Link                                    | Description                                          |
-| ----------------------------------------| -----------------------------------------------------|
-| [Getting Started](Getting-Started.md)   | Everything you need to know about using Nirvana      |
-| [Release Notes](Release-Notes.md)       | Release notes for each build                         |
-| [Design Documents](Design-Documents.md) | Documentation on output file formats, etc.           |
-| [Developer Guide](Developer-Guide.md)   | Development protocols and special build instructions |
+| Link                                                                          | Description                                          |
+| ------------------------------------------------------------------------------| -----------------------------------------------------|
+| [Getting Started](https://github.com/Illumina/Nirvana/wiki/Getting-Started)   | Everything you need to know about using Nirvana      |
+| [Release Notes](https://github.com/Illumina/Nirvana/wiki/Release-Notes)       | Release notes for each build                         |
+| [Design Documents](https://github.com/Illumina/Nirvana/wiki/Design-Documents) | Documentation on output file formats, etc.           |
+| [Developer Guide](https://github.com/Illumina/Nirvana/wiki/Developer-Guide)   | Development protocols and special build instructions |
 
 ## Licensing
 
