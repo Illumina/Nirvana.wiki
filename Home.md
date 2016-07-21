@@ -17,7 +17,7 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 | Link                                                                          | Description                                          |
 | ------------------------------------------------------------------------------| -----------------------------------------------------|
 | [Getting Started](https://github.com/Illumina/Nirvana/wiki/Getting-Started)   | Everything you need to know about using Nirvana      |
-| [Release Notes](https://github.com/Illumina/Nirvana/wiki/Release-Notes)       | Release notes for each build                         |
+| [Release Notes](https://github.com/Illumina/Nirvana/releases)                 | Release notes for each build                         |
 | [Design Documents](https://github.com/Illumina/Nirvana/wiki/Design-Documents) | Documentation on output file formats, etc.           |
 | [Developer Guide](https://github.com/Illumina/Nirvana/wiki/Developer-Guide)   | Development protocols and special build instructions |
 
