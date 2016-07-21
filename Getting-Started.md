@@ -17,6 +17,24 @@ Here are the relative file sizes for each of the data sets:
 
 For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 14.9 GB of disk space.
 
+## Installing
+
+Nirvana is written in C# and targeted for 64-bit operating systems.
+
+### Linux
+
+Many Linux distributions already have mono installed. If you need to install it, however, please refer to the [Install Mono on Linux](http://www.mono-project.com/docs/getting-started/install/linux/) page.
+
+For example, the following should suffice on Ubuntu:
+
+```Bash
+sudo apt-get install mono-complete
+```
+
+### Windows
+
+No additional dependencies are required. Nirvana can be executed at the command-line.
+
 # Running Nirvana
 
 Now that we have downloaded the data sets, all we need to do is specify the following:
