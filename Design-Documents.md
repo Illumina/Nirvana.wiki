@@ -4,7 +4,7 @@ This document contains all of the software design documents for the current Nirv
 
 # Error Handling
 
-* [Nirvana Exit Codes](https://github.com/Illumina/Nirvana/wiki/DesignDocuments/Nirvana-Exit-Codes)
+* [Nirvana Exit Codes](https://github.com/Illumina/Nirvana/wiki/Nirvana-Exit-Codes)
 
 # Investigations
 
