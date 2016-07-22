@@ -117,6 +117,8 @@ namespace Demo
 
 # Branching model
 
+<img src="https://github.com/Illumina/Nirvana/wiki/images/GitFlow.png" width="400" align="right" />
+
 The development team uses [GitFlow](http://nvie.com/posts/a-successful-git-branching-model/) to organize all of our branches.
 
 ## Feature branches
