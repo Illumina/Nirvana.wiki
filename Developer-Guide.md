@@ -8,7 +8,7 @@ so this guide is not intended to provide complete coverage of the above topics.
 # Table of Contents
 * [Scrum (agile development) ](#scrum-agile-development)
 * [Developer environment](#developer-environment)
-* [Coding standards](#coding-standards)
+* [Coding conventions](#coding-conventions)
 * [Git flow](#git-flow)
 * [Unit testing](#unit-testing)
 * [Continuous integration](#continuous-integration)
