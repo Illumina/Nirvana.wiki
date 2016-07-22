@@ -145,6 +145,11 @@ All feature branches are prefixed by either **features/** or **bugfixes/**. This
 
 When we're ready to issue a new build, the develop branch is merged to the **master branch** and an **annotated tag** is added to the master branch.
 
+```
+git tag -a v1.4.3 -m "Nirvana 1.4.3"
+git push origin v1.4.3
+```
+
 ## Release and hotfix branches
 
 Our team typically creates releases and hotfix branches for internal projects. As such, they will only be visible on our internal GitHub Enterprise server.
