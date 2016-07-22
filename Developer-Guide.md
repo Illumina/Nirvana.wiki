@@ -176,7 +176,17 @@ Any time our continuous integration pipeline shows an annotation that deviates f
 
 At Illumina, we have developed an extensive testing framework on top of the [Jenkins continuous integration framework](https://jenkins.io/). During our daily stand-ups, we check the status of every field in every variant for a few dozen data sets against the baseline. This translates to 100's of millions of variants (or billions of annotation fields) being checked on a daily basis.
 
-Unfortunately, our Jenkins servers sits behind our corporate firewall at the moment. 
+Unfortunately, our Jenkins servers sits behind our corporate firewall at the moment.
+
+| Monitoring the health of all current branches | A small snapshot of our smoke tests| For each smoke or regression test, we show the global accuracy metrics for this VCF file |
+| :-----------------------------------:|:-------------------------:|
+| [[images/CI_AllCurrentBranches.png]] | [[images/SmokeTests.png]] |
+
+For each smoke or regression test, we monitor the following sections:
+
+| Global accuracy metrics | Global statistics | Transcript deviations |
+| :------------------------------------:|:---------------------------------------:|:------------------------------------:|
+| [[images/NA12877_GlobalAccuracy.png]] | [[images/NA12877_GlobalStatistics.png]] | [[images/NA12877_TranscriptDeviations.png]] |
 
 # Portability
 
