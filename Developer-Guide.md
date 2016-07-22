@@ -33,11 +33,11 @@ The development team is using Microsoft Visual Studio 2015 to develop Nirvana. D
 
 ## Extensions
 
-<img src="https://www.jetbrains.com/resharper/img/screenshots/code-analysis.png" width="600" align="right" />
+<p align="center">
+  <img src="https://www.jetbrains.com/resharper/img/screenshots/code-analysis.png" width="600" />
+</p>
 
 JetBrains makes an incredible Visual Studio extension called [ReSharper](https://www.jetbrains.com/resharper/). No other tool comes as close to helping developers produce clean C# code while offering powerful functionality to make refactoring a breeze. For our internal development team, we require the use of ReSharper.
-
-<br clear=all>
 
 # Coding conventions
 
@@ -176,17 +176,27 @@ Any time our continuous integration pipeline shows an annotation that deviates f
 
 At Illumina, we have developed an extensive testing framework on top of the [Jenkins continuous integration framework](https://jenkins.io/). During our daily stand-ups, we check the status of every field in every variant for a few dozen data sets against the baseline. This translates to 100's of millions of variants (or billions of annotation fields) being checked on a daily basis.
 
-Unfortunately, our Jenkins servers sits behind our corporate firewall at the moment.
+Unfortunately, our Jenkins servers sits behind our corporate firewall at the moment; but here's a snapshot of the information provided by our CI framework. We run a full set of smoke tests on every git commit on the develop branch. Developers can trigger both smoke and regression tests on any of the branches:
 
-| Monitoring the health of all current branches | A small snapshot of our smoke tests| For each smoke or regression test, we show the global accuracy metrics for this VCF file |
-| :-----------------------------------:|:-------------------------:|
-| [[images/CI_AllCurrentBranches.png]] | [[images/SmokeTests.png]] |
+<table>
+<tr>
+<td valign="top"><a href="https://github.com/Illumina/Nirvana/wiki/images/CI_AllCurrentBranches.png"><img src="https://github.com/Illumina/Nirvana/wiki/images/CI_AllCurrentBranches.png" /></a></td>
+<td valign="top"><a href="https://github.com/Illumina/Nirvana/wiki/images/SmokeTests.png"><img src="https://github.com/Illumina/Nirvana/wiki/images/SmokeTests.png" /></a></td>
+</tr>
+</table>
 
-For each smoke or regression test, we monitor the following sections:
+For each smoke or regression test, our testing framework provides a wealth of information for each input VCF file:
 
-| Global accuracy metrics | Global statistics | Transcript deviations |
-| :------------------------------------:|:---------------------------------------:|:------------------------------------:|
-| [[images/NA12877_GlobalAccuracy.png]] | [[images/NA12877_GlobalStatistics.png]] | [[images/NA12877_TranscriptDeviations.png]] |
+<table>
+<tr>
+<td valign="top"><a href="https://github.com/Illumina/Nirvana/wiki/images/NA12877_GlobalAccuracy.png"><img src="https://github.com/Illumina/Nirvana/wiki/images/NA12877_GlobalAccuracy.png" height="500" /></a></td>
+<td valign="top"><a href="https://github.com/Illumina/Nirvana/wiki/images/NA12877_GlobalStatistics.png"><img src="https://github.com/Illumina/Nirvana/wiki/images/NA12877_GlobalStatistics.png" height="500" /></a></td>
+</tr>
+</table>
+
+In some cases, deviations from our baseline are found. When this happens, we add it as a bug in our JIRA project and prioritize it accordingly in our backlog until it's ready to committed for a sprint:
+
+<p align="center"><a href="https://github.com/Illumina/Nirvana/wiki/images/NA12877_TranscriptDeviations.png"><img src="https://github.com/Illumina/Nirvana/wiki/images/NA12877_TranscriptDeviations.png" /></a></p>
 
 # Portability
 
