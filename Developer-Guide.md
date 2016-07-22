@@ -9,7 +9,7 @@ so this guide is not intended to provide complete coverage of the above topics.
 * [Scrum (agile development) ](#scrum-agile-development)
 * [Developer environment](#developer-environment)
 * [Coding conventions](#coding-conventions)
-* [Git flow](#git-flow)
+* [Branching model](#branching-model)
 * [Unit testing](#unit-testing)
 * [Continuous integration](#continuous-integration)
 * [Portability](#portability)
@@ -111,7 +111,43 @@ namespace Demo
 }
 ```
 
-# Git flow
+# Branching model
+
+The development team uses [GitFlow](http://nvie.com/posts/a-successful-git-branching-model/) to organize all of our branches.
+
+## Feature branches
+
+In essence, all of our day-to-day work is on the **develop branch**. When work begins on a new **story** or **bug fix**, we will create a feature branch from the develop branch. When work on the feature branch has been completed, a **pull request is required** before it can be merged back to the develop branch. 
+
+When the feature has finished development, we typically go through the following steps:
+
+1. pull the latest develop branch
+1. merge the develop branch to the feature branch
+1. ensure that all unit tests pass
+1. ensure that all regression and integration tests pass (internal developers only)
+1. create a pull request 
+1. once approved, merge the feature branch to the develop branch
+
+Internal developers will also check the status of the Jenkins integration and regression tests before merging a feature branch back.
+
+### Naming
+
+Our feature branch names obey the following convention:
+
+```
+features/short_description_1234
+bugfixes/short_description_1234
+```
+
+All feature branches are prefixed by either **features/** or **bugfixes/**. This naming scheme is exploited by our continuous integration framework. The number 1234 is used as a convenience to hold our JIRA ID (external developers are not required to add a numerical identifier).
+
+## Builds and releases
+
+When we're ready to issue a new build, the develop branch is merged to the **master branch** and an **annotated tag** is added to the master branch.
+
+## Release and hotfix branches
+
+Our team typically creates releases and hotfix branches for internal projects. As such, they will only be visible on our internal GitHub Enterprise server.
 
 # Unit testing
 
