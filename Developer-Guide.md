@@ -33,7 +33,11 @@ The development team is using Microsoft Visual Studio 2015 to develop Nirvana. D
 
 ## Extensions
 
+<img src="https://www.jetbrains.com/resharper/img/screenshots/code-analysis.png" width="600" align="right" />
+
 JetBrains makes an incredible Visual Studio extension called [ReSharper](https://www.jetbrains.com/resharper/). No other tool comes as close to helping developers produce clean C# code while offering powerful functionality to make refactoring a breeze. For our internal development team, we require the use of ReSharper.
+
+<br clear=all>
 
 # Coding conventions
 
@@ -156,11 +160,15 @@ Our team typically creates releases and hotfix branches for internal projects. A
 
 # Unit testing
 
+<img src="https://github.com/Illumina/Nirvana/wiki/images/UnitTesting.png" width="400" align="right" />
+
 Our team strives to have high unit test code coverage of all Nirvana code. Currently, the code coverage of the Illumina.VariantAnnotation library is around **82%** and we aspire to increase that to 90% or greater within the next few months.
 
 We prefer using a [TDD methodology](https://en.wikipedia.org/wiki/Test-driven_development), but we are not forcing developers to use it at this time. TDD has had a measured effect on improving our code quality.
 
 Any time our continuous integration pipeline shows an annotation that deviates from the baseline, we create a unit test to demonstrate the correct behavior and to ensure that future regressions do not occur.
+
+<br clear=all>
 
 # Continuous integration
 
