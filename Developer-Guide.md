@@ -100,7 +100,11 @@ namespace Demo
         /// </summary>
         public void Display(int index)
         {
-            if ((index < 1) || (index > _fibonacciSeries.Count)) throw new ArgumentOutOfRangeException(nameof(index));
+            if ((index < 1) || (index > _fibonacciSeries.Count))
+            {
+                throw new ArgumentOutOfRangeException(nameof(index));
+            }
+
             Console.WriteLine($"{Description}: {_fibonacciSeries[index - 1]}");
         }
     }
