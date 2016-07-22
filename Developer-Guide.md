@@ -1,6 +1,6 @@
 This guide provides:
-* protocols for contributing new or modified methods
-* high-level architectural documentation
+* protocols for contributing new features or bug fixes
+* high-level information about our development process
 
 Information is added as pertinent questions/discussions come up in the contributor community,
 so this guide is not intended to provide complete coverage of the above topics.
