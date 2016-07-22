@@ -35,9 +35,77 @@ The development team is using Microsoft Visual Studio 2015 to develop Nirvana. D
 
 JetBrains makes an incredible Visual Studio extension called [ReSharper](https://www.jetbrains.com/resharper/). No other tool comes as close to helping developers produce clean C# code while offering powerful functionality to make refactoring a breeze. For our internal development team, we require the use of ReSharper.
 
-# Coding standards
+# Coding conventions
 
+We use the same coding conventions (naming, layout, and commenting conventions) as is used in Microsoft's [C# Coding Conventions Guide](https://msdn.microsoft.com/en-us/library/ff926074.aspx). The only exception to this is the variable naming scheme that ReSharper suggests (i.e. private class variables should begin with an underscore).
 
+Here's a small example class that demonstrates most of these conventions:
+
+```C#
+using System;
+using System.Collections.Generic;
+
+namespace Demo
+{
+    public class Fibonacci
+    {
+        #region members
+
+        private readonly List<int> _fibonacciSeries;
+        public readonly string Description;
+
+        #endregion
+
+        /// <summary>
+        /// constructor
+        /// </summary>
+        public Fibonacci(string description, int numValues)
+        {
+            Description = description;
+            _fibonacciSeries = new List<int>(numValues);
+            Calculate(numValues);
+        }
+
+        /// <summary>
+        /// iteratively calculates the first n values of the Fibonacci series
+        /// </summary>
+        private void Calculate(int numValues)
+        {
+            int a = 1, b = 1;
+
+            _fibonacciSeries.Add(a);
+            _fibonacciSeries.Add(b);
+
+            for (int i = 2; i < numValues; i++)
+            {
+                int sum = a + b;
+                _fibonacciSeries.Add(sum);
+                a = b;
+                b = sum;
+            }
+        }
+
+        /// <summary>
+        /// displays all the calculated values of our fibonacci series
+        /// </summary>
+        public void Display()
+        {
+            Console.WriteLine($"{Description}:");
+            foreach(var value in _fibonacciSeries) Console.Write($"{value} ");
+            Console.WriteLine();
+        }
+
+        /// <summary>
+        /// displays the nth calculated value of our fibonacci series
+        /// </summary>
+        public void Display(int index)
+        {
+            if ((index < 1) || (index > _fibonacciSeries.Count)) throw new ArgumentOutOfRangeException(nameof(index));
+            Console.WriteLine($"{Description}: {_fibonacciSeries[index - 1]}");
+        }
+    }
+}
+```
 
 # Git flow
 
