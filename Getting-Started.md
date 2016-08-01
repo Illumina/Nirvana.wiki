@@ -1,22 +1,3 @@
-# Downloading the data files
-
-Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
-
-Here are the relative file sizes for each of the data sets:
-
-| Type  | Description              | Genome Assembly | Disk Space |
-|-------|--------------------------|-----------------|------------|
-| Cache | Ensembl                  | GRCh37          | 1.42 GB    |
-| Cache | RefSeq                   | GRCh37          | 0.96 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh37          | 1.61 GB    |
-| Cache | Ensembl                  | GRCh38          | 1.41 GB    |
-| Cache | RefSeq                   | GRCh38          | 1.08 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh38          | 1.70 GB    |
-| SA    | Supplementary annotation | GRCh37          | 13.5 GB    |
-| SA    | Supplementary annotation | GRCh38          | 12.4 GB    |
-
-For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 14.9 GB of disk space.
-
 # Installing
 
 Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/core) (an amazing runtime environment that currently runs on Windows, Linux, Mac OS X, and in Docker images). Once .NET Core has been downloaded, all you need to do is grab the source, compile it, and grab the data files.
@@ -40,6 +21,29 @@ dotnet restore
 cd Nirvana
 dotnet build
 ```
+
+# Downloading the data files
+
+Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
+
+Here are the relative file sizes for each of the data sets:
+
+| Type  | Description              | Genome Assembly | Disk Space |
+|-------|--------------------------|-----------------|------------|
+| Cache | Ensembl                  | GRCh37          | 1.42 GB    |
+| Cache | RefSeq                   | GRCh37          | 0.96 GB    |
+| Cache | Both Ensembl & RefSeq    | GRCh37          | 1.61 GB    |
+| Cache | Ensembl                  | GRCh38          | 1.41 GB    |
+| Cache | RefSeq                   | GRCh38          | 1.08 GB    |
+| Cache | Both Ensembl & RefSeq    | GRCh38          | 1.70 GB    |
+| SA    | Supplementary annotation | GRCh37          | 13.5 GB    |
+| SA    | Supplementary annotation | GRCh38          | 12.4 GB    |
+
+For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 14.9 GB of disk space.
+
+## Download
+
+For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files here: [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
 
 # Running Nirvana
 
