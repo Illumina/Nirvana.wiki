@@ -8,7 +8,7 @@ Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/core) (
 git clone https://github.com/Illumina/Nirvana.git
 ```
 
-## Grab the dependencies
+## Grab the dependencies for all projects
 
 ```Bash
 cd Nirvana
@@ -20,6 +20,12 @@ dotnet restore
 ```Bash
 cd Nirvana
 dotnet build
+```
+
+At this point all of your Nirvana output files will be located in the following folder:
+
+```Bash
+Nirvana\bin\Release\netcoreapp1.0
 ```
 
 # Downloading the data files
