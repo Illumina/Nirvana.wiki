@@ -19,21 +19,27 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 # Installing
 
-Nirvana is written in C# and targeted for 64-bit operating systems.
+Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/core) (an amazing runtime environment that currently runs on Windows, Linux, Mac OS X, and in Docker images). Once .NET Core has been downloaded, all you need to do is grab the source, compile it, and grab the data files.
 
-## Linux
-
-Many Linux distributions already have mono installed. If you need to install it, however, please refer to the [Install Mono on Linux](http://www.mono-project.com/docs/getting-started/install/linux/) page.
-
-For example, the following should suffice on Ubuntu:
+## Grab the source
 
 ```Bash
-sudo apt-get install mono-complete
+git clone https://github.com/Illumina/Nirvana.git
 ```
 
-## Windows
+## Grab the dependencies
 
-No additional dependencies are required. Nirvana can be executed at the command-line.
+```Bash
+cd Nirvana
+dotnet restore
+```
+
+## Compile Nirvana
+
+```Bash
+cd Nirvana
+dotnet build
+```
 
 # Running Nirvana
 
@@ -48,7 +54,7 @@ Now that we have downloaded the data sets, all we need to do is specify the foll
 The following command-line specifies all of these parameters:
 
 ```Bash
-mono Releases/latest/Nirvana.exe \
+dotnet Releases/latest/Nirvana.dll \
      -d Cache/latest/GRCh37/Ensembl/84 \
      --sd SupplementaryDatabase/latest/GRCh37 \
      -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
