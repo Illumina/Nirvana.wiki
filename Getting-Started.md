@@ -47,7 +47,7 @@ Here are the relative file sizes for each of the data sets:
 
 For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 14.9 GB of disk space.
 
-## Download
+## Download Link
 
 For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files here: [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
 
