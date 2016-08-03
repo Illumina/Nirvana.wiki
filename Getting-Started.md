@@ -88,8 +88,7 @@ then
 fi
 
 # analyze it with Nirvana
-dotnet bin/Nirvana.dll -d Cache/22/GRCh37/Ensembl/84 --sd SupplementaryDatabase/32/GRCh37 \
--r References/5/Homo_sapiens.GRCh37.Nirvana.dat -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet bin/Nirvana.dll -d Cache/22/GRCh37/Ensembl/84 --sd SupplementaryDatabase/32/GRCh37 -r References/5/Homo_sapiens.GRCh37.Nirvana.dat -i HiSeq.10000.vcf -o HiSeq.10000.annotated
 ```
 
 # Running Nirvana
