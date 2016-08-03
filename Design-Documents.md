@@ -4,19 +4,19 @@ This document contains all of the software design documents for the current Nirv
 
 # Error Handling
 
-* [Nirvana Exit Codes](https://github.com/Illumina/Nirvana/wiki/Nirvana-Exit-Codes)
+* [Nirvana Exit Codes](https://github.com/Illumina/Nirvana/wiki/design/NirvanaExitCodes.pdf)
 
 # Investigations
 
-* Known issues between Nirvana and VEP
+* [Known issues between Nirvana and VEP](https://github.com/Illumina/Nirvana/wiki/design/KnownIssuesBetweenNirvanaAndVep.pdf)
 
 # Output File Formats
 
-* Nirvana JSON file format
-* Nirvana JSON file format (CNV example)
+* [Nirvana JSON file format](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormat.pdf)
+* [Nirvana JSON file format (CNV example)](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormatCnv.pdf)
 
 # Variant Caller Support
 
-* Common vcf INFO fields in the JSON output
-* Platypus VCF support
-* Sample-specific fields in the JSON output
+* [Common vcf INFO fields in the JSON output](https://github.com/Illumina/Nirvana/wiki/design/CommonVcfInfoFieldsInJsonOutput.pdf)
+* [Platypus VCF support](https://github.com/Illumina/Nirvana/wiki/design/PlatypusVcfSupport.pdf)
+* [Sample-specific fields in the JSON output](https://github.com/Illumina/Nirvana/wiki/design/SampleSpecificFieldsInJsonOutput.pdf)
