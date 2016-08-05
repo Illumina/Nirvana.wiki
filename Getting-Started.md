@@ -227,3 +227,4 @@ annotation: 00:00:00.4 (7,519 variants/s)
 Peak memory usage: 864.6 MB
 Time: 00:09:04.2
 ```
+![analytics](https://ga-beacon.appspot.com/UA-82078326-1/Nirvana/wiki/Getting-Started?pixel)
