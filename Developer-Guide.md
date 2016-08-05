@@ -201,3 +201,4 @@ In some cases, deviations from our baseline are found. When this happens, we add
 # Portability
 
 While development is mainly performed in a Windows environment, Nirvana is expected to run on multiple platforms (Windows and Linux) reliably. We test Nirvana on a daily basis on both platforms.
+![analytics](https://ga-beacon.appspot.com/UA-82078326-1/Nirvana/wiki/Developer-Guide?pixel)
