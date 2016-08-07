@@ -88,7 +88,7 @@ In addition we include data from the following **external data sources**:
 
 ### Code
 
-Nirvana source code is provided under the [GPLv3](https://github.com/Illumina/Nirvana/blob/develop/LICENSE) license. Nirvana includes several third party packages provided under other open source licenses, please see [COPYRIGHT.txt](https://github.com/Illumina/Nirvana/blob/master/COPYRIGHT.txt) for additional details.
+Nirvana source code is provided under the [GPLv3](https://github.com/Illumina/Nirvana/blob/develop/LICENSE) license. Nirvana includes several third party packages provided under other open source licenses, please see [[Dependencies|Dependencies]] for additional details.
 
 ### Data
 
