@@ -29,7 +29,7 @@ For the moment, our data files are located on the Box content management platfor
 
 The following script contains all the details required to download Nirvana, compile it, and start annotating a test file. For convenience, you can [download the script here](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh).
 
-We have verified that Nirvana works on Windows, Linux, and Mac OS X. NOTE: Mac OS X users may need to install wget via [brew](http://brew.sh/):
+We have verified that Nirvana works on Windows, Linux, and Mac OS X. **NOTE:** Mac OS X users may need to install wget via [brew](http://brew.sh/):
 
 ```Bash
 brew install wget
