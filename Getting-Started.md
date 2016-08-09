@@ -29,6 +29,8 @@ For the moment, our data files are located on the Box content management platfor
 
 The following script contains all the details required to download Nirvana, compile it, and start annotating a test file. For convenience, you can [download the script here](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh).
 
+We have verified that Nirvana works on Windows, Linux, and Mac OS X.
+
 .NET core binaries are also available on [our Releases page](https://github.com/Illumina/Nirvana/releases).
 
 ```Bash
