@@ -20,4 +20,3 @@ This document contains all of the software design documents for the current Nirv
 * [Common vcf INFO fields in the JSON output](https://github.com/Illumina/Nirvana/wiki/design/CommonVcfInfoFieldsInJsonOutput.pdf)
 * [Platypus VCF support](https://github.com/Illumina/Nirvana/wiki/design/PlatypusVcfSupport.pdf)
 * [Sample-specific fields in the JSON output](https://github.com/Illumina/Nirvana/wiki/design/SampleSpecificFieldsInJsonOutput.pdf)
-![analytics](https://ga-beacon.appspot.com/UA-82078326-1/Nirvana/wiki/Design-Documents?pixel)
