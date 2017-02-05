@@ -25,6 +25,13 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files here: [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
 
+At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 1.5.4, you would only need to download the cache files for v24 and the supplementary annotation files for v36.
+
+| Release | Reference version | Cache version | SA version |
+|---------|-------------------|---------------|------------|
+| 1.4.2   | 5.2               | 22            | 32.4       |
+| 1.5.4   | 5.2               | 24            | 36         |
+
 # Quick Start
 
 **NOTE:** We recently updated the development branch. We will update this page in the coming week to reflect the changes (2017-02-04 MPS).
