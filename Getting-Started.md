@@ -27,7 +27,7 @@ For the moment, our data files are located on the Box content management platfor
 
 # Quick Start
 
-**NOTE: **We recently updated the development branch. We will update this page in the coming week to reflect the changes (2017-02-04 MPS).
+**NOTE:** We recently updated the development branch. We will update this page in the coming week to reflect the changes (2017-02-04 MPS).
 
 The following script contains all the details required to download Nirvana, compile it, and start annotating a test file. For convenience, you can [download the script here](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh).
 
