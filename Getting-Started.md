@@ -6,20 +6,20 @@ Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/core) (
 
 Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
 
-Here are the relative file sizes for each of the data sets:
+Here are the relative file sizes for each of the data sets (cache v24, SA v36):
 
 | Type  | Description              | Genome Assembly | Disk Space |
 |-------|--------------------------|-----------------|------------|
-| Cache | Ensembl                  | GRCh37          | 1.42 GB    |
-| Cache | RefSeq                   | GRCh37          | 0.96 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh37          | 1.61 GB    |
-| Cache | Ensembl                  | GRCh38          | 1.41 GB    |
-| Cache | RefSeq                   | GRCh38          | 1.08 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh38          | 1.70 GB    |
-| SA    | Supplementary annotation | GRCh37          | 13.5 GB    |
-| SA    | Supplementary annotation | GRCh38          | 12.4 GB    |
+| Cache | Ensembl                  | GRCh37          | 0.58 GB    |
+| Cache | RefSeq                   | GRCh37          | 0.39 GB    |
+| Cache | Both Ensembl & RefSeq    | GRCh37          | 0.94 GB    |
+| Cache | Ensembl                  | GRCh38          | 0.59 GB    |
+| Cache | RefSeq                   | GRCh38          | 0.40 GB    |
+| Cache | Both Ensembl & RefSeq    | GRCh38          | 0.96 GB    |
+| SA    | Supplementary annotation | GRCh37          | 11.2 GB    |
+| SA    | Supplementary annotation | GRCh38          | 10.4 GB    |
 
-For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 14.9 GB of disk space.
+For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 11.8 GB of disk space.
 
 ## Download Link
 
