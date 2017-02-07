@@ -128,7 +128,7 @@ dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR -r $REF_TEST -i HiSeq.1
 
 Once you have downloaded the data sets, all you need to do is specify the following:
 
-* cache directory (-d)
+* cache prefix (-c)
 * supplementary annotation directory (--sd)
 * compressed reference file (-r)
 * input VCF filename (-i)
@@ -138,7 +138,7 @@ The following command-line specifies all of these parameters:
 
 ```Bash
 dotnet Releases/latest/Nirvana.dll \
-     -d Cache/latest/GRCh37/Ensembl/84 \
+     -c Cache/latest/GRCh37/Ensembl84 \
      --sd SupplementaryDatabase/latest/GRCh37 \
      -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
      -i Data/NA12878/NA12878.vcf \
