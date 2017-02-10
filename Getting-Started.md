@@ -43,8 +43,8 @@ At the moment, the versions for the reference, cache, and supplementary annotati
 
 | Release | Reference version | Cache version | SA version |
 |---------|-------------------|---------------|------------|
-| 1.4.2   | 5.2               | 22            | 32.4       |
-| 1.5.4   | 5.2               | 24            | 36         |
+| 1.4.2   | 5                 | 22            | 32.4       |
+| 1.5.4   | 5                 | 24            | 36         |
 
 # Quick Start
 
