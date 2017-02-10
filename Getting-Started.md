@@ -25,7 +25,19 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 ## Download Link
 
-For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files here: [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
+For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files for v1.5.4 here: 
+
+| Description/Link                                                                         | Version | Genome Assembly | Disk Space |
+|-------------------------------------------------------------------------------------|---------|-----------------|------------|
+| [Cache](https://illumina.box.com/shared/static/y0fpr9vnq71sipxbi5x5i48e2oxvm3gj.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
+| [References](https://illumina.box.com/shared/static/puz40mc6hhntpooohrwm4lj639jucwus.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
+| [SupplementaryDatabase GRCh37 part 1](https://illumina.box.com/shared/static/7r5x2z1qsumgjl4a8vcoi3fnld6b1wut.gz) | 36 | GRCh37 | 2.9 GB |
+| [SupplementaryDatabase GRCh37 part 2](https://illumina.box.com/shared/static/mjgezyze0p68r3iixt1z8f0e4s9gioxj.gz) | 36 | GRCh37 | 2.7 GB |
+| [SupplementaryDatabase GRCh38 part 1](https://illumina.box.com/shared/static/jgjrw8xhp4hq7irascxa1o9x2yokrtxg.gz) | 36 | GRCh38 | 2.8 GB |
+| [SupplementaryDatabase GRCh38 part 2](https://illumina.box.com/shared/static/5opyy3cfgwevyubablp2lu4edz255u0x.gz) | 36 | GRCh38 | 2.6 GB |
+
+Annotation data files for older versions of Nirvana can be found here:
+[https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
 
 At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 1.5.4, you would only need to download the cache files for v24 and the supplementary annotation files for v36.
 
