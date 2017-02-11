@@ -217,7 +217,7 @@ Once you have downloaded the data sets, all you need to do is specify the follow
 The following command-line specifies all of these parameters:
 
 ```Bash
-dotnet Releases/latest/Nirvana.dll \
+dotnet bin/Release/netcoreapp1.1/Nirvana.dll \
      -c Cache/latest/GRCh37/Ensembl84 \
      --sd SupplementaryDatabase/latest/GRCh37 \
      -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
@@ -229,112 +229,111 @@ When running Nirvana, performance metrics are shown as it evaluates each chromos
 
 ```
 ---------------------------------------------------------------------------
-Nirvana                                             (c) 2016 Illumina, Inc.
-Stromberg, Roy, Lajugie, and Jiang                                    1.4.2
+Nirvana                                             (c) 2017 Illumina, Inc.
+Stromberg, Roy, Lajugie, Jiang, and Li                                1.5.4
 ---------------------------------------------------------------------------
 
 Running Nirvana on Mother.vcf.gz:
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                 chrM
 cache & sa: 00:00:00.0
-annotation: 00:00:00.0 (2,397 variants/s)
+annotation: 00:00:00.0 (969 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                 chr1
-cache & sa: 00:00:00.7
-annotation: 00:00:36.8 (7,951 variants/s)
+cache & sa: 00:00:00.5
+annotation: 00:00:31.4 (9,296 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.3                                                 chr2
-cache & sa: 00:00:01.6
-annotation: 00:00:40.3 (7,581 variants/s)
+reference:  00:00:00.0                                                 chr2
+cache & sa: 00:00:00.2
+annotation: 00:00:32.3 (9,474 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                 chr3
-cache & sa: 00:00:01.6
-annotation: 00:00:33.9 (7,409 variants/s)
+reference:  00:00:00.0                                                 chr3
+cache & sa: 00:00:00.3
+annotation: 00:00:27.5 (9,120 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.2                                                 chr4
-cache & sa: 00:00:00.7
-annotation: 00:00:33.8 (7,958 variants/s)
+reference:  00:00:00.0                                                 chr4
+cache & sa: 00:00:00.1
+annotation: 00:00:26.2 (10,242 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                 chr5
-cache & sa: 00:00:00.7
-annotation: 00:00:29.4 (7,787 variants/s)
+reference:  00:00:00.0                                                 chr5
+cache & sa: 00:00:00.4
+annotation: 00:00:22.7 (10,068 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.3                                                 chr6
-cache & sa: 00:00:00.8
-annotation: 00:00:31.8 (7,364 variants/s)
+reference:  00:00:00.0                                                 chr6
+cache & sa: 00:00:00.4
+annotation: 00:00:23.0 (10,205 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                 chr7
-cache & sa: 00:00:00.7
-annotation: 00:00:27.3 (7,578 variants/s)
+reference:  00:00:00.0                                                 chr7
+cache & sa: 00:00:00.2
+annotation: 00:00:21.8 (9,485 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.4                                                 chr8
-cache & sa: 00:00:01.0
-annotation: 00:00:25.3 (7,724 variants/s)
+reference:  00:00:00.0                                                 chr8
+cache & sa: 00:00:00.1
+annotation: 00:00:20.5 (9,542 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.3                                                 chr9
-cache & sa: 00:00:01.1
-annotation: 00:00:20.5 (7,701 variants/s)
+reference:  00:00:00.0                                                 chr9
+cache & sa: 00:00:00.1
+annotation: 00:00:15.7 (10,064 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.3                                                chr10
-cache & sa: 00:00:01.3
-annotation: 00:00:23.4 (7,927 variants/s)
+reference:  00:00:00.0                                                chr10
+cache & sa: 00:00:00.3
+annotation: 00:00:19.0 (9,739 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                chr11
-cache & sa: 00:00:01.1
-annotation: 00:00:24.9 (7,429 variants/s)
+reference:  00:00:00.0                                                chr11
+cache & sa: 00:00:00.4
+annotation: 00:00:20.5 (9,016 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                chr12
-cache & sa: 00:00:00.9
-annotation: 00:00:24.7 (7,238 variants/s)
+reference:  00:00:00.0                                                chr12
+cache & sa: 00:00:00.4
+annotation: 00:00:19.6 (9,097 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr13
-cache & sa: 00:00:00.4
-annotation: 00:00:16.3 (8,869 variants/s)
+cache & sa: 00:00:00.0
+annotation: 00:00:12.9 (11,184 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                chr14
-cache & sa: 00:00:00.4
-annotation: 00:00:15.7 (7,570 variants/s)
+reference:  00:00:00.0                                                chr14
+cache & sa: 00:00:00.2
+annotation: 00:00:13.1 (9,024 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr15
-cache & sa: 00:00:00.6
-annotation: 00:00:15.6 (7,102 variants/s)
+cache & sa: 00:00:00.1
+annotation: 00:00:12.8 (8,635 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.2                                                chr16
-cache & sa: 00:00:00.8
-annotation: 00:00:17.4 (6,662 variants/s)
+reference:  00:00:00.0                                                chr16
+cache & sa: 00:00:00.2
+annotation: 00:00:13.6 (8,496 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr17
-cache & sa: 00:00:00.9
-annotation: 00:00:15.1 (6,706 variants/s)
+cache & sa: 00:00:00.4
+annotation: 00:00:12.9 (7,856 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr18
-cache & sa: 00:00:00.5
-annotation: 00:00:13.2 (8,386 variants/s)
+cache & sa: 00:00:00.0
+annotation: 00:00:11.3 (9,759 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr19
-cache & sa: 00:00:01.1
-annotation: 00:00:12.9 (5,933 variants/s)
+cache & sa: 00:00:00.5
+annotation: 00:00:09.9 (7,745 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr20
-cache & sa: 00:00:00.4
-annotation: 00:00:10.5 (7,390 variants/s)
+cache & sa: 00:00:00.1
+annotation: 00:00:07.7 (10,001 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr21
-cache & sa: 00:00:00.1
-annotation: 00:00:06.7 (8,660 variants/s)
+cache & sa: 00:00:00.0
+annotation: 00:00:05.7 (10,154 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                chr22
-cache & sa: 00:00:00.4
-annotation: 00:00:07.6 (6,676 variants/s)
+cache & sa: 00:00:00.1
+annotation: 00:00:06.1 (8,252 variants/s)
 ---------------------------------------------------------------------------
-reference:  00:00:00.1                                                 chrX
-cache & sa: 00:00:00.9
-annotation: 00:00:15.3 (7,538 variants/s)
+reference:  00:00:00.0                                                 chrX
+cache & sa: 00:00:00.2
+annotation: 00:00:10.1 (11,348 variants/s)
 ---------------------------------------------------------------------------
 reference:  00:00:00.0                                                 chrY
 cache & sa: 00:00:00.0
-annotation: 00:00:00.4 (7,519 variants/s)
+annotation: 00:00:00.2 (14,177 variants/s)
 
-Peak memory usage: 864.6 MB
-Time: 00:09:04.2
+Time: 00:07:01.1
 ```
