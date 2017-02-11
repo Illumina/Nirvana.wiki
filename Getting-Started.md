@@ -48,7 +48,11 @@ At the moment, the versions for the reference, cache, and supplementary annotati
 
 # Quick Start
 
-The following script contains all the details required to download Nirvana, compile it, and start annotating a test file. For convenience, you can [download the script here](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh).
+The following script contains all the details required to download Nirvana, compile it, and start annotating a test file: 
+
+| Description/Link                                                                                 | Disk Space |
+|--------------------------------------------------------------------------------------------------|------------|
+| [TestNirvana.sh](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh) | 4 KB       |
 
 We have verified that Nirvana works on Windows, Linux, and Mac OS X. **NOTE:** Mac OS X users may need to install wget via [brew](http://brew.sh/):
 
