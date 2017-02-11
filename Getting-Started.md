@@ -2,7 +2,7 @@
 
 Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/download/core) (an amazing runtime environment that currently runs on Windows, Linux, Mac OS X, and in Docker images). Once .NET Core has been downloaded, all you need to do is grab the source, compile it, and grab the data files.
 
-**NOTE:** Nirvana 1.5.4 uses .NET Core 1.1. Please make sure that you have the most current runtime from the [.NET Core downloads](https://www.microsoft.com/net/download/core) page.
+**NOTE:** Nirvana 1.5.4 uses .NET Core 1.1 RC3. Please make sure that you have the most current runtime from the [.NET Core 1.1 RC3 downloads](https://github.com/dotnet/core/blob/master/release-notes/rc3-download.md) page.
 
 # Downloading the data files
 
@@ -25,18 +25,28 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 ## Download Link
 
-For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files here: [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
+For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files for v1.5.4 here: 
+
+| Description/Link                                                                         | Version | Genome Assembly | Disk Space |
+|-------------------------------------------------------------------------------------|---------|-----------------|------------|
+| [Cache](https://illumina.box.com/shared/static/y0fpr9vnq71sipxbi5x5i48e2oxvm3gj.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
+| [References](https://illumina.box.com/shared/static/puz40mc6hhntpooohrwm4lj639jucwus.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
+| [SupplementaryDatabase GRCh37 part 1](https://illumina.box.com/shared/static/7r5x2z1qsumgjl4a8vcoi3fnld6b1wut.gz) | 36 | GRCh37 | 2.9 GB |
+| [SupplementaryDatabase GRCh37 part 2](https://illumina.box.com/shared/static/mjgezyze0p68r3iixt1z8f0e4s9gioxj.gz) | 36 | GRCh37 | 2.7 GB |
+| [SupplementaryDatabase GRCh38 part 1](https://illumina.box.com/shared/static/jgjrw8xhp4hq7irascxa1o9x2yokrtxg.gz) | 36 | GRCh38 | 2.8 GB |
+| [SupplementaryDatabase GRCh38 part 2](https://illumina.box.com/shared/static/5opyy3cfgwevyubablp2lu4edz255u0x.gz) | 36 | GRCh38 | 2.6 GB |
+
+Annotation data files for older versions of Nirvana can be found here:
+[https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
 
 At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 1.5.4, you would only need to download the cache files for v24 and the supplementary annotation files for v36.
 
 | Release | Reference version | Cache version | SA version |
 |---------|-------------------|---------------|------------|
-| 1.4.2   | 5.2               | 22            | 32.4       |
-| 1.5.4   | 5.2               | 24            | 36         |
+| 1.4.2   | 5                 | 22            | 32.4       |
+| 1.5.4   | 5                 | 24            | 36         |
 
 # Quick Start
-
-**NOTE:** We recently updated the development branch. We will update this page in the coming week to reflect the changes (2017-02-04 MPS).
 
 The following script contains all the details required to download Nirvana, compile it, and start annotating a test file. For convenience, you can [download the script here](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh).
 
@@ -55,66 +65,82 @@ brew install wget
 # In this example, we assume that the Cache, References, and SupplementaryDatabase
 # folders have been downloaded into the NIRVANA_ROOT folder.
 
-# In addition to downloading the Nirvana data files, make sure you have .NET Core
-# installed on your computer (https://www.microsoft.com/net/core)
+# In addition to downloading the Nirvana data files, make sure you have .NET Core 1.1
+# RC3 installed on your computer:
+# https://github.com/dotnet/core/blob/master/release-notes/rc3-download.md
 
 NIRVANA_ROOT=~/Nirvana
-NIRVANA_BIN=$NIRVANA_ROOT/bin
+NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp1.1/Nirvana.dll
+DATA_DIR=$NIRVANA_ROOT/Data
 
-# create our directories
-if [ ! -d $NIRVANA_ROOT ]
-then
-	mkdir -p $NIRVANA_ROOT
-fi
+CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
+SA_DIR=$DATA_DIR/SupplementaryDatabase/36/GRCh37
+REF_DIR=$DATA_DIR/References/5
 
-if [ ! -d $NIRVANA_BIN ]
-then
-	mkdir -p $NIRVANA_BIN
-fi
+CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
+SD_TEST=$SA_DIR/chr1.nsa
+REF_TEST=$REF_DIR/Homo_sapiens.GRCh37.Nirvana.dat
 
 # download the Nirvana source
+if [ ! -d $NIRVANA_ROOT ]
+then
+    git clone https://github.com/Illumina/Nirvana.git $NIRVANA_ROOT
+fi
+
 cd $NIRVANA_ROOT
 
-if [ ! -d src ]
+# create the data directories
+if [ ! -d Data ]
 then
-	git clone https://github.com/Illumina/Nirvana.git src
+    mkdir -p Data/Cache Data/References Data/SupplementaryDatabase
+fi
+
+# do we have our cache files?
+if [ ! -f $CACHE_TEST ]
+then
+    echo "Could not find the Nirvana data files. Did you download them from https://illumina.box.com/v/NirvanaData?"
+    echo "Could not find: $CACHE_TEST"
+    exit 1
+fi
+
+if [ ! -f $SA_TEST ]
+then
+    echo "Could not find the Nirvana data files. Did you download them from https://illumina.box.com/v/NirvanaData?"
+    echo "Could not find: $SA_TEST"
+    exit 1
+fi
+
+if [ ! -f $REF_TEST ]
+then
+    echo "Could not find the Nirvana data files. Did you download them from https://illumina.box.com/v/NirvanaData?"
+    echo "Could not find: $REF_TEST"
+    exit 1
 fi
 
 # build Nirvana
-if [ ! -f $NIRVANA_BIN/Nirvana.dll ]
+if [ ! -f $NIRVANA_BIN ]
 then
-	pushd src
-	dotnet restore
-
-	pushd Nirvana
-	dotnet build -c Release
-	rsync -a bin/Release/netcoreapp1.0/* $NIRVANA_BIN
-	popd
-	popd
+    pushd Nirvana
+    dotnet restore
+    dotnet build -c Release
+    popd
 fi
 
 # download a test vcf file
 if [ ! -f HiSeq.10000.vcf ]
 then
-	wget https://github.com/samtools/htsjdk/raw/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
-fi
-
-# check if we have the Nirvana data files
-if [ ! -d Cache ] || [ ! -d References ] || [ ! -d SupplementaryDatabase ]
-then
-	echo "Could not find the Nirvana data files. Did you download them from https://illumina.box.com/v/NirvanaData"
-	exit 1
+    wget https://github.com/samtools/htsjdk/raw/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
 fi
 
 # analyze it with Nirvana
-dotnet bin/Nirvana.dll -d Cache/22/GRCh37/Ensembl/84 --sd SupplementaryDatabase/32/GRCh37 -r References/5/Homo_sapiens.GRCh37.Nirvana.dat -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
 ```
 
 # Running Nirvana
 
 Once you have downloaded the data sets, all you need to do is specify the following:
 
-* cache directory (-d)
+* cache prefix (-c)
 * supplementary annotation directory (--sd)
 * compressed reference file (-r)
 * input VCF filename (-i)
@@ -124,7 +150,7 @@ The following command-line specifies all of these parameters:
 
 ```Bash
 dotnet Releases/latest/Nirvana.dll \
-     -d Cache/latest/GRCh37/Ensembl/84 \
+     -c Cache/latest/GRCh37/Ensembl84 \
      --sd SupplementaryDatabase/latest/GRCh37 \
      -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
      -i Data/NA12878/NA12878.vcf \
