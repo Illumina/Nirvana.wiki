@@ -3,21 +3,20 @@
 1. <a href="#JsonRepresentation">JSON Representation</a>
   1. <a href="#Header">Header</a>
   1. <a href="#Positions">Positions</a>
-  1. <a href="#Samples">Samples</a>
-    1. <a href="#EmptySamples"><tt>Empty Samples</tt></a>
-  1. <a href="#Variants">Variants</a>
-    1. <a href="#RegulatoryRegions"><tt>Regulatory Regions</tt></a>
-    1. <a href="#dbSNP"><tt>dbSNP</tt></a>
-    1. <a href="#EVS"><tt>EVS</tt></a>
-    1. <a href="#ExAC"><tt>ExAC</tt></a>
-    1. <a href="#GlobalAllele"><tt>Global Allele</tt></a>
-    1. <a href="#1KG"><tt>1000 Genomes Project</tt></a>
-    1. <a href="#ClinVar"><tt>ClinVar</tt></a>
-    1. <a href="#COSMIC"><tt>COSMIC</tt></a>
-    1. <a href="#Transcripts"><tt>Transcripts</tt></a>
+    1. <a href="#Samples">Samples</a>
+      * <a href="#EmptySamples">Empty Samples</a> 
+    1. <a href="#Variants">Variants</a>
+      * <a href="#RegulatoryRegions">Regulatory Regions</a>
+      * <a href="#dbSNP">dbSNP</a>
+      * <a href="#EVS">EVS</a>
+      * <a href="#ExAC">ExAC</a>
+      * <a href="#GlobalAllele">Global Allele</a>
+      * <a href="#1KG">1000 Genomes Project</a>
+      * <a href="#ClinVar">ClinVar</a>
+      * <a href="#COSMIC">COSMIC</a>
+      * <a href="#Transcripts">Transcripts</a>
   1. <a href="#OMIM">OMIM</a>
-  1. <a href="#SpecialCases">Special Cases</a>
-  1. <a href="#ReferenceNoCall">Reference No-Call Support</a>
+1. <a href="#ReferenceNoCall">Reference No-Call Support</a>
 1. <a href="#Consequences">Consequences</a>
 
 <a name="VcfExample" />
@@ -420,12 +419,298 @@ In the event that a sample does not contain any entries, we will create a sample
 
 <a name="1KG" />
 ### 1000 Genomes Project
+
+```javascript
+               "oneKg":{  
+                  "ancestralAllele":"G",
+                  "allAf":0.200879,
+                  "afrAf":0.210287,
+                  "amrAf":0.139769,
+                  "easAf":0.275794,
+                  "eurAf":0.181909,
+                  "sasAf":0.173824,
+                  "allAn":5008,
+                  "afrAn":1322,
+                  "amrAn":694,
+                  "easAn":1008,
+                  "eurAn":1006,
+                  "sasAn":978,
+                  "allAc":1006,
+                  "afrAc":278,
+                  "amrAc":97,
+                  "easAc":278,
+                  "eurAc":183,
+                  "sasAc":170
+               },
+```
+
+| Field                    | Type         | Required | Notes |
+|--------------------------|--------------|----------|-------|
+| <tt>oneKg</tt>           | object array | no       ||
+| <tt>ancestralAllele</tt> | string       | no       ||
+| <tt>allAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for all populations. Range: 0 - 1.0|
+| <tt>allAc</tt>           | int          | no       | 1000 Genomes Project allele count for all populations.|
+| <tt>allAn</tt>           | int          | no       | 1000 Genomes Project allele number for all populations. Non-zero integer.|
+| <tt>afrAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for the African super population. Range: 0 - 1.0|
+| <tt>afrAc</tt>           | int          | no       | 1000 Genomes Project allele count for the African super population.|
+| <tt>afrAn</tt>           | int          | no       | 1000 Genomes Project allele number for the African super population. Non-zero integer.|
+| <tt>amrAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for the Ad Mixed American super population. Range: 0 - 1.0|
+| <tt>amrAc</tt>           | int          | no       | 1000 Genomes Project allele count for the Ad Mixed American super population.|
+| <tt>amrAn</tt>           | int          | no       | 1000 Genomes Project allele number for the Ad Mixed American super population. Non-zero integer.|
+| <tt>easAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for the East Asian super population. Range: 0 - 1.0|
+| <tt>easAc</tt>           | int          | no       | 1000 Genomes Project allele count for the East Asian super population.|
+| <tt>easAn</tt>           | int          | no       | 1000 Genomes Project allele number for the East Asian super population. Non-zero integer.|
+| <tt>eurAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for the European super population. Range: 0 - 1.0|
+| <tt>eurAc</tt>           | int          | no       | 1000 Genomes Project allele count for the European super population.|
+| <tt>eurAn</tt>           | int          | no       | 1000 Genomes Project allele number for the European super population. Non-zero integer.|
+| <tt>sasAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for the South Asian super population. Range: 0 - 1.0|
+| <tt>sasAc</tt>           | int          | no       | 1000 Genomes Project allele count for the South Asian super population.|
+| <tt>sasAn</tt>           | int          | no       | 1000 Genomes Project allele number for the South Asian super population. Non-zero integer.|
+
 <a name="ClinVar" />
 ### ClinVar
+
+```javascript
+               "clinvar":[  
+                  {  
+                     "id":"RCV000035318.7",
+                     "reviewStatus":"criteria provided, multiple submitters, no conflicts",
+                     "alleleOrigins":[  
+                        "germline",
+                        "unknown"
+                     ],
+                     "refAllele":"G",
+                     "altAllele":"A",
+                     "phenotypes":[  
+                        "not specified"
+                     ],
+                     "medGenIDs":[  
+                        "CN169374"
+                     ],
+                     "significance":"benign",
+                     "lastUpdatedDate":"2016-08-12",
+                     "pubMedIds":[  
+                        "8838326",
+                        "10537275",
+                        "10699937",
+                        "15805151",
+                        "16203774",
+                        "16270383",
+                        "16771955",
+                        "18355840",
+                        "23757202",
+                        "24033266"
+                     ]
+                  },
+                  {  
+                     "id":"RCV000030258.3",
+                     "reviewStatus":"reviewed by expert panel",
+                     "alleleOrigins":[  
+                        "germline"
+                     ],
+                     "refAllele":"G",
+                     "altAllele":"A",
+                     "phenotypes":[  
+                        "Lynch syndrome"
+                     ],
+                     "medGenIDs":[  
+                        "C1333990"
+                     ],
+                     "significance":"benign",
+                     "lastUpdatedDate":"2016-08-19"
+                  },
+                  {  
+                     "id":"RCV000144626.1",
+                     "reviewStatus":"no assertion criteria provided",
+                     "alleleOrigins":[  
+                        "germline"
+                     ],
+                     "refAllele":"G",
+                     "altAllele":"A",
+                     "phenotypes":[  
+                        "Lynch syndrome I"
+                     ],
+                     "medGenIDs":[  
+                        "C2936783"
+                     ],
+                     "omimIDs":[  
+                        "120435"
+                     ],
+                     "orphanetIDs":[  
+                        "144"
+                     ],
+                     "significance":"benign",
+                     "lastUpdatedDate":"2016-08-12",
+                     "pubMedIds":[  
+                        "18523027",
+                        "22703879",
+                        "22949387"
+                     ]
+                  }
+               ],
+```
+
+| Field                      | Type         | Required | Notes |
+|----------------------------|--------------|----------|-------|
+| <tt>clinVar</tt>           | object array | no       ||
+| <tt>id</tt>                | string       | yes      ||
+| <tt>reviewStatus</tt>      | string       | yes      | Can be one of the following values:<br><br>• no assertion<br>• no criteria<br>• single submitter<br>• multiple submitters<br>• conflicting interpretations<br>• expert panel<br>• practice guideline|
+| <tt>isAlleleSpecific</tt>  | bool         | no       | set to true if the current variant alternate allele matches the ClinVar alternate allele|
+| <tt>alleleOrigin</tt>      | string       | yes      | Can be one or more of the following values (comma-delimited):<br><br>• unknown<br>• other<br>• germline<br>• somatic<br>• inherited<br>• paternal<br>• maternal<br>• de-novo<br>• biparental<br>• uniparental<br>• not-tested<br>• tested-inconclusive<br><br>Note: This will change to a string array in the future.|
+| <tt>refAllele</tt>         | string       | yes      ||
+| <tt>altAllele</tt>         | string       | yes      ||
+| <tt>phenotype</tt>         | string array | yes      ||
+| <tt>geneReviewsId</tt>     | string array | no       | GeneReviews ID|
+| <tt>medGenId</tt>          | string array | no       | MedGen ID|
+| <tt>omimId</tt>            | string array | no       | OMIM ID|
+| <tt>orphanetId</tt>        | string array | no       | Orphanet ID|
+| <tt>significance</tt>      | string       | yes      | Can be one of the following values:<br><br>• uncertain significance<br>• not provided<br>• benign<br>• likely benign<br>• likely pathogenic<br>• pathogenic<br>• drug response<br>• histocompatibility<br>• other|
+| <tt>snoMedCtId</tt>        | string array | no       | SNOMED CT ID|
+| <tt>lastEvaluatedDate</tt> | string       | no       | yyyy-MM-dd|
+| <tt>pubMedIds</tt>         | string array | no       ||
+
 <a name="COSMIC" />
 ### COSMIC
+
+```javascript
+               "cosmic":[  
+                  {  
+                     "id":"COSM3749667",
+                     "refAllele":"G",
+                     "altAllele":"A",
+                     "gene":"MSH6",
+                     "sampleCount":4,
+                     "studies":[  
+                        {  
+                           "id":583,
+                           "histology":"carcinoma",
+                           "primarySite":"lung"
+                        },
+                        {  
+                           "id":583,
+                           "histology":"carcinoma",
+                           "primarySite":"lung"
+                        }
+                     ]
+                  },
+```
+
+| Field                     | Type         | Required | Notes |
+|---------------------------|--------------|----------|-------|
+| <tt>cosmic</tt>           | object array | no       ||
+| <tt>id</tt>               | string       | yes      ||
+| <tt>isAlleleSpecific</tt> | bool         | no       | set to true if the current variant alternate allele matches the COSMIC alternate allele|
+| <tt>refAllele</tt>        | string       | yes      ||
+| <tt>altAllele</tt>        | string       | yes      ||
+| <tt>gene</tt>             | string       | no       | gene symbol reported by ClinVar (might not be the most updated gene symbol)|
+| <tt>studies</tt>          | object array | no       ||
+| • <tt>id</tt>             | int          | yes      | non-negative integer values|
+| • <tt>histology</tt>      | string       | no       ||
+| • <tt>primarySite</tt>    | string       | no       ||
+
 <a name="Transcripts" />
 ### Transcripts
+
+```javascript
+               "transcripts":{  
+                  "ensembl":[  
+                     {  
+                        "transcript":"ENST00000606499",
+                        "bioType":"protein_coding",
+                        "introns":"3/3",
+                        "geneId":"ENSG00000116062",
+                        "hgnc":"MSH6",
+                        "consequence":[  
+                           "intron_variant"
+                        ],
+                        "hgvsc":"ENST00000606499.1:c.-37-7578G>A",
+                        "proteinId":"ENSP00000475605"
+                     },
+                     {  
+                        "transcript":"ENST00000234420",
+                        "bioType":"protein_coding",
+                        "aminoAcids":"G/E",
+                        "cDnaPos":"268",
+                        "codons":"gGg/gAg",
+                        "cdsPos":"116",
+                        "exons":"1/10",
+                        "geneId":"ENSG00000116062",
+                        "hgnc":"MSH6",
+                        "consequence":[  
+                           "missense_variant"
+                        ],
+                        "hgvsc":"ENST00000234420.5:c.116G>A",
+                        "hgvsp":"ENSP00000234420.4:p.Gly39Glu",
+                        "isCanonical":true,
+                        "polyPhenScore":0.033,
+                        "polyPhenPrediction":"benign",
+                        "proteinId":"ENSP00000234420",
+                        "proteinPos":"39",
+                        "siftScore":1,
+                        "siftPrediction":"tolerated"
+                     },
+                     {  
+                        "transcript":"ENST00000456246",
+                        "bioType":"nonsense_mediated_decay",
+                        "aminoAcids":"G/E",
+                        "cDnaPos":"222",
+                        "codons":"gGg/gAg",
+                        "cdsPos":"116",
+                        "exons":"1/3",
+                        "geneId":"ENSG00000116062",
+                        "hgnc":"MSH6",
+                        "consequence":[  
+                           "missense_variant",
+                           "NMD_transcript_variant"
+                        ],
+                        "hgvsc":"ENST00000456246.1:c.116G>A",
+                        "hgvsp":"ENSP00000410570.1:p.Gly39Glu",
+                        "polyPhenScore":0.092,
+                        "polyPhenPrediction":"benign",
+                        "proteinId":"ENSP00000410570",
+                        "proteinPos":"39",
+                        "siftScore":0.31,
+                        "siftPrediction":"tolerated - low confidence"
+                     },
+                     {  
+                        "transcript":"ENST00000411819",
+                        "bioType":"protein_coding",
+                        "geneId":"ENSG00000116062",
+                        "hgnc":"MSH6",
+                        "consequence":[  
+                           "upstream_gene_variant"
+                        ],
+                        "proteinId":"ENSP00000406248"
+                     }
+                  ]
+               }
+```
+
+| Field                         | Type         | Required | Notes |
+|-------------------------------|--------------|----------|-------|
+| <tt>transcripts</tt>          | object       | no       ||
+| <tt>ensembl</tt>              | object array | no       | Contains all the Ensembl transcript annotations.|
+| <tt>refseq</tt>               | object array | no       | Contains all the RefSeq transcript annotations.|
+| • <tt>transcript</tt>         | string       | yes      | The transcript ID. E.g. ENST00000411819|
+| • <tt>aminoAcids</tt>         | string       | no       ||
+| • <tt>cDnaPos</tt>            | string       | no       ||
+| • <tt>codons</tt>             | string       | no       ||
+| • <tt>cdsPos</tt>             | string       | no       ||
+| • <tt>exons</tt>              | string       | no       | The exons affected by the variant. E.g. 4-6/7 would indicate that exons 4, 5, and 6 were affected and that this transcript contains 7 exons in total.|
+| • <tt>introns</tt>            | string       | no       | The introns affected by the variant.|
+| • <tt>geneId</tt>             | string       | yes      | The gene ID. E.g. ENSG00000116062|
+| • <tt>hgnc</tt>               | string       | yes      | The gene symbol. E.g. MSH6|
+| • <tt>consequence</tt>        | string array | no       | Values from the Sequence Ontology Project. Please see the Consequence section below for possible values.|
+| • <tt>hgvsc</tt>              | string       | no       | HGVS coding nomenclature|
+| • <tt>hgvsp</tt>              | string       | no       | HGVS protein nomenclature|
+| • <tt>isCanonical</tt>        | bool         | no       | True when this is a canonical transcript.|
+| • <tt>polyPhenScore</tt>      | float        | no       | Range: 0 - 1.0|
+| •&nbsp;<tt>polyPhenPrediction</tt> | string       | no       | Can be any of the following values:<br><br>• probably damaging<br>• possibly damaging<br>• benign<br>• unknown|
+| • <tt>proteinId</tt>          | string       | no       | The protein ID. E.g. ENSP00000406248|
+| • <tt>proteinPos</tt>         | string       | no       ||
+| • <tt>siftScore</tt>          | float        | no       | Range: 0 - 1.0|
+| • <tt>siftPrediction</tt>     | string       | no       | Can be any of the following values:<br><br>• tolerated<br>• deleterious<br>• tolerated - low confidence<br>• deleterious - low confidence|
+
 <a name="OMIM" />
 ## OMIM
 
