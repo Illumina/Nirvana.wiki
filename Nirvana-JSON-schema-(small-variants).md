@@ -328,7 +328,7 @@ In the event that a sample does not contain any entries, we will create a sample
 
 | Field                      | Type         | Required | Notes |
 |----------------------------|--------------|----------|-------|
-| <tt>evs</tt>               | object array | no       ||
+| <tt>evs</tt>               | object       | no       ||
 | <tt>sampleCount</tt>       | int          | yes      ||
 | <tt>coverage</tt>          | int          | yes      ||
 | <tt>allAf</tt>             | float        | yes      ||
@@ -370,7 +370,7 @@ In the event that a sample does not contain any entries, we will create a sample
 
 | Field                      | Type         | Required | Notes |
 |----------------------------|--------------|----------|-------|
-| <tt>exac</tt>              | object array | no       ||
+| <tt>exac</tt>              | object       | no       ||
 | <tt>coverage</tt>          | int          | yes      | ExAC average coverage. Non-negative integer.|
 | <tt>allAf</tt>             | float        | yes      | ExAC allele frequency for all populations. Range: 0 - 1.0|
 | <tt>allAc</tt>             | int          | yes      | ExAC allele count for all populations.|
@@ -411,7 +411,7 @@ In the event that a sample does not contain any entries, we will create a sample
 
 | Field                               | Type         | Required | Notes |
 |-------------------------------------|--------------|----------|-------|
-| <tt>globalAllele</tt>               | object array | no       ||
+| <tt>globalAllele</tt>               | object       | no       ||
 | <tt>globalMajorAllele</tt>          | string       | yes      ||
 | <tt>globalMajorAlleleFrequency</tt> | float        | yes      ||
 | <tt>globalMinorAllele</tt>          | string       | yes      ||
@@ -446,7 +446,7 @@ In the event that a sample does not contain any entries, we will create a sample
 
 | Field                    | Type         | Required | Notes |
 |--------------------------|--------------|----------|-------|
-| <tt>oneKg</tt>           | object array | no       ||
+| <tt>oneKg</tt>           | object       | no       ||
 | <tt>ancestralAllele</tt> | string       | no       ||
 | <tt>allAf</tt>           | float        | no       | 1000 Genomes Project allele frequency for all populations. Range: 0 - 1.0|
 | <tt>allAc</tt>           | int          | no       | 1000 Genomes Project allele count for all populations.|
