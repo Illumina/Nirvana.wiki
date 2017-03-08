@@ -2,7 +2,7 @@
 
 Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/download/core) (an amazing runtime environment that currently runs on Windows, Linux, Mac OS X, and in Docker images). Once .NET Core has been downloaded, all you need to do is grab the source, compile it, and grab the data files.
 
-**NOTE:** Nirvana 1.5.4 uses .NET Core 1.1 RC3 or later. Please make sure that you have the most current runtime from the [.NET Core 1.1 RC4 downloads](https://github.com/dotnet/core/blob/master/release-notes/rc4-download.md) page.
+**NOTE:** Nirvana 1.5.4 uses .NET Core 1.1 or later. Please make sure that you have the most current runtime from the [.NET Core 1.1 downloads](https://www.microsoft.com/net/download/core) page.
 
 # Downloading the data files
 
@@ -70,8 +70,8 @@ brew install wget
 # folders have been downloaded into the NIRVANA_ROOT folder.
 
 # In addition to downloading the Nirvana data files, make sure you have .NET Core 1.1
-# RC4 installed on your computer:
-# https://github.com/dotnet/core/blob/master/release-notes/rc4-download.md
+# installed on your computer:
+# https://www.microsoft.com/net/download/core
 
 NIRVANA_ROOT=~/Nirvana
 NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp1.1/Nirvana.dll
