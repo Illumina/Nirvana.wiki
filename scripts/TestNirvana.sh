@@ -5,8 +5,8 @@
 # folders have been downloaded into the NIRVANA_ROOT folder.
 
 # In addition to downloading the Nirvana data files, make sure you have .NET Core 1.1
-# RC3 installed on your computer:
-# https://github.com/dotnet/core/blob/master/release-notes/rc3-download.md
+# installed on your computer:
+# https://www.microsoft.com/net/download/core
 
 NIRVANA_ROOT=~/Nirvana
 NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp1.1/Nirvana.dll
