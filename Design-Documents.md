@@ -15,13 +15,13 @@ This document contains all of the software design documents for the current Nirv
 * Nirvana JSON file formats (small variants)
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormat154.pdf)
 
-* Nirvana JSON example files (small variants)
+* Small variant JSON example
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/Example154.json)
 
 * Nirvana JSON file formats (CNVs)
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormatCnv154.pdf)
 
-* Nirvana JSON example files (CNVs)
+* CNV JSON example
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/CnvExample154.json)
 
 # Variant Caller Support
