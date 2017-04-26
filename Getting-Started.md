@@ -29,12 +29,12 @@ For the moment, our data files are located on the Box content management platfor
 
 | Description/Link                                                                         | Version | Genome Assembly | Disk Space |
 |-------------------------------------------------------------------------------------|---------|-----------------|------------|
-| [Cache](https://illumina.box.com/shared/static/y0fpr9vnq71sipxbi5x5i48e2oxvm3gj.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
-| [References](https://illumina.box.com/shared/static/puz40mc6hhntpooohrwm4lj639jucwus.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
-| [SupplementaryDatabase GRCh37 part 1](https://illumina.box.com/shared/static/7r5x2z1qsumgjl4a8vcoi3fnld6b1wut.gz) | 36 | GRCh37 | 2.9 GB |
-| [SupplementaryDatabase GRCh37 part 2](https://illumina.box.com/shared/static/mjgezyze0p68r3iixt1z8f0e4s9gioxj.gz) | 36 | GRCh37 | 2.7 GB |
-| [SupplementaryDatabase GRCh38 part 1](https://illumina.box.com/shared/static/jgjrw8xhp4hq7irascxa1o9x2yokrtxg.gz) | 36 | GRCh38 | 2.8 GB |
-| [SupplementaryDatabase GRCh38 part 2](https://illumina.box.com/shared/static/5opyy3cfgwevyubablp2lu4edz255u0x.gz) | 36 | GRCh38 | 2.6 GB |
+| [Cache](https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
+| [References](https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
+| [SupplementaryDatabase GRCh37 part 1](https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part1.tar.gz) | 36 | GRCh37 | 2.9 GB |
+| [SupplementaryDatabase GRCh37 part 2](https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz) | 36 | GRCh37 | 2.7 GB |
+| [SupplementaryDatabase GRCh38 part 1](https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part1.tar.gz) | 36 | GRCh38 | 2.8 GB |
+| [SupplementaryDatabase GRCh38 part 2](https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz) | 36 | GRCh38 | 2.6 GB |
 
 Annotation data files for older versions of Nirvana can be found here:
 [https://illumina.box.com/v/NirvanaData](https://illumina.box.com/v/NirvanaData)
