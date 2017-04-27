@@ -78,12 +78,12 @@ CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
 SA_DIR=$DATA_DIR/SupplementaryDatabase/36
 REF_DIR=$DATA_DIR/References/5
 
-CACHE_TGZ=$DATA_DIR/Cache_24.tar.gz
-REF_TGZ=$DATA_DIR/References_5.tar.gz
-SD_GRCH37_1_TGZ=$SA_DIR/SD_36_GRCh37_part1.tar.gz
-SD_GRCH37_2_TGZ=$SA_DIR/SD_36_GRCh37_part2.tar.gz
-SD_GRCH38_1_TGZ=$SA_DIR/SD_36_GRCh38_part1.tar.gz
-SD_GRCH38_2_TGZ=$SA_DIR/SD_36_GRCh38_part2.tar.gz
+CACHE_TGZ=$DATA_DIR/v24.tar.gz
+REF_TGZ=$DATA_DIR/v5.tar.gz
+SD_GRCH37_1_TGZ=$SA_DIR/GRCh37_part1.tar.gz
+SD_GRCH37_2_TGZ=$SA_DIR/GRCh37_part2.tar.gz
+SD_GRCH38_1_TGZ=$SA_DIR/GRCh38_part1.tar.gz
+SD_GRCH38_2_TGZ=$SA_DIR/GRCh38_part2.tar.gz
 
 CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
 SD_TEST=$SA_DIR/GRCh37/chr1.nsa
@@ -107,39 +107,41 @@ fi
 # download all of the data files
 # ==============================
 
-HASDOWNLOADS=false
-
 if [ ! -f $CACHE_TEST ]
 then
     echo "- starting cache download (v24 - 3.9 GB)"
-    wget --content-disposition -qc -P Data https://illumina.box.com/shared/static/y0fpr9vnq71sipxbi5x5i48e2oxvm3gj.gz &
-    HASDOWNLOADS=true
+    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz &
 fi
 
 if [ ! -f $SD_TEST ]
 then
     echo "- starting supplementary annotation download (v36 - 11 GB)"
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina.box.com/shared/static/7r5x2z1qsumgjl4a8vcoi3fnld6b1wut.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina.box.com/shared/static/mjgezyze0p68r3iixt1z8f0e4s9gioxj.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina.box.com/shared/static/jgjrw8xhp4hq7irascxa1o9x2yokrtxg.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina.box.com/shared/static/5opyy3cfgwevyubablp2lu4edz255u0x.gz  &
-    HASDOWNLOADS=true
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part1.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part1.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part2.tar.gz &
 fi
 
 if [ ! -f $REF_TEST ]
 then
     echo "- starting reference download (v5 - 1.3 GB)"
-    wget --content-disposition -qc -P Data https://illumina.box.com/shared/static/puz40mc6hhntpooohrwm4lj639jucwus.gz &
-    HASDOWNLOADS=true
+    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz &
 fi
 
-wait
+bkgJobs=( $(jobs -p) )
+numJobs=${#bkgJobs[@]}
+
+if [ $numJobs -ne 0 ]; then
+    echo -n "Waiting for $numJobs downloads to finish... "
+    wait $bkgJobs
+    echo "finished."
+fi
 
 # =====================
 # unpack the data files
 # =====================
 
-if [ HASDOWNLOADS=true ]
+if [ $numJobs -ne 0 ]
 then
     echo "- downloads completed."
 
