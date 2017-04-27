@@ -45,39 +45,41 @@ fi
 # download all of the data files
 # ==============================
 
-HASDOWNLOADS=false
-
 if [ ! -f $CACHE_TEST ]
 then
     echo "- starting cache download (v24 - 3.9 GB)"
-    wget --content-disposition -qc -P Data https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz &
-    HASDOWNLOADS=true
+    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz &
 fi
 
 if [ ! -f $SD_TEST ]
 then
     echo "- starting supplementary annotation download (v36 - 11 GB)"
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part1.tar.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part1.tar.gz  &
-    wget --content-disposition -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz  &
-    HASDOWNLOADS=true
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part1.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part1.tar.gz &
+    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part2.tar.gz &
 fi
 
 if [ ! -f $REF_TEST ]
 then
     echo "- starting reference download (v5 - 1.3 GB)"
-    wget --content-disposition -qc -P Data https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz &
-    HASDOWNLOADS=true
+    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz &
 fi
 
-wait
+bkgJobs=( $(jobs -p) )
+numJobs=${#bkgJobs[@]}
+
+if [ $numJobs -ne 0 ]; then
+    echo -n "Waiting for $numJobs downloads to finish... "
+    wait $bkgJobs
+    echo "finished."
+fi
 
 # =====================
 # unpack the data files
 # =====================
 
-if [ HASDOWNLOADS=true ]
+if [ $numJobs -ne 0 ]
 then
     echo "- downloads completed."
 
