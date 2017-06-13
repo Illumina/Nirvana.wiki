@@ -75,18 +75,17 @@ NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp1.1/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
 
 CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/36
+SA_DIR=$DATA_DIR/SupplementaryDatabase/39
 REF_DIR=$DATA_DIR/References/5
 
 CACHE_TGZ=$DATA_DIR/v24.tar.gz
 REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_1_TGZ=$SA_DIR/GRCh37_part1.tar.gz
-SD_GRCH37_2_TGZ=$SA_DIR/GRCh37_part2.tar.gz
-SD_GRCH38_1_TGZ=$SA_DIR/GRCh38_part1.tar.gz
-SD_GRCH38_2_TGZ=$SA_DIR/GRCh38_part2.tar.gz
+SD_GRCH37_TGZ=$DATA_DIR/v39_GRCh37.tar.gz
+SD_GRCH38_TGZ=$DATA_DIR/v39_GRCh38.tar.gz
 
 CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
-SD_TEST=$SA_DIR/GRCh37/chr1.nsa
+SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
+SD_GRCH38_TEST=$SA_DIR/GRCh38/chr1.nsa
 REF_TEST=$REF_DIR/Homo_sapiens.GRCh37.Nirvana.dat
 
 # download the Nirvana source
@@ -107,84 +106,59 @@ fi
 # download all of the data files
 # ==============================
 
-if [ ! -f $CACHE_TEST ]
-then
-    echo "- starting cache download (v24 - 3.9 GB)"
-    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz &
-fi
-
-if [ ! -f $SD_TEST ]
-then
-    echo "- starting supplementary annotation download (v36 - 11 GB)"
-    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part1.tar.gz &
-    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh37_part2.tar.gz &
-    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part1.tar.gz &
-    wget -qc -P Data/SupplementaryDatabase/36 https://illumina-annotation.s3.amazonaws.com/SA/36/GRCh38_part2.tar.gz &
-fi
+URL_LIST=""
 
 if [ ! -f $REF_TEST ]
 then
-    echo "- starting reference download (v5 - 1.3 GB)"
-    wget -qc -P Data https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz &
+	URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
 fi
 
-bkgJobs=( $(jobs -p) )
-numJobs=${#bkgJobs[@]}
+if [ ! -f $CACHE_TEST ]
+then
+    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
+fi
 
-if [ $numJobs -ne 0 ]; then
-    echo -n "Waiting for $numJobs downloads to finish... "
-    wait $bkgJobs
-    echo "finished."
+if [ ! -f $SD_GRCH37_TEST ]
+then
+    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/39/v39_GRCh37.tar.gz"
+fi
+
+if [ ! -f $SD_GRCH38_TEST ]
+then
+    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/39/v39_GRCh38.tar.gz"
+fi
+
+if [ ! -z "$URL_LIST" ]
+then
+	echo "- downloading data files in parallel... "
+	echo $URL_LIST | xargs -n 1 -P 8 wget -qcP Data
+	echo "finished."
 fi
 
 # =====================
 # unpack the data files
 # =====================
 
-if [ $numJobs -ne 0 ]
-then
-    echo "- downloads completed."
+unpack_file() {
+	if [ -f $3 ]
+	then
+		echo "- unpacking $1 files:"
+		pushd $2
+		tar xfz $3
+		popd
+		rm $3
+	fi
+}
 
-    pushd $DATA_DIR > /dev/null
-    
-    if [ -f $CACHE_TGZ ]
-    then
-	echo -n "- unpacking cache files... "
-	tar xfz $CACHE_TGZ
-	echo "finished."
-	rm $CACHE_TGZ
-    fi
+unpack_file "reference" $DATA_DIR $REF_TGZ
+unpack_file "cache" $DATA_DIR $CACHE_TGZ
+unpack_file "supplementary annotation GRCh37" $SA_DIR $SD_GRCH37_TGZ
+unpack_file "supplementary annotation GRCh38" $SA_DIR $SD_GRCH38_TGZ
 
-    if [ -f $REF_TGZ ]
-    then
-	echo -n "- unpacking reference files... "
-	tar xfz $REF_TGZ
-	echo "finished."
-	rm $REF_TGZ
-    fi
-
-    popd > /dev/null
-    pushd $SA_DIR > /dev/null
-
-    if [ -f $SD_GRCH37_1_TGZ ]
-    then
-	echo -n "- unpacking supplementary annotation files... "
-	tar xfz $SD_GRCH37_1_TGZ
-	tar xfz $SD_GRCH37_2_TGZ
-	tar xfz $SD_GRCH38_1_TGZ
-	tar xfz $SD_GRCH38_2_TGZ
-	echo "finished."
-	
-	rm $SD_GRCH37_1_TGZ
-	rm $SD_GRCH37_2_TGZ
-	rm $SD_GRCH38_1_TGZ
-	rm $SD_GRCH38_2_TGZ
-    fi
-    
-    popd > /dev/null
-fi
-
+# =============
 # build Nirvana
+# =============
+
 if [ ! -f $NIRVANA_BIN ]
 then
     pushd Nirvana
@@ -193,6 +167,10 @@ then
     popd
 fi
 
+# ==============================
+# run Nirvana on a test VCF file
+# ==============================
+
 # download a test vcf file
 if [ ! -f HiSeq.10000.vcf ]
 then
@@ -200,7 +178,7 @@ then
 fi
 
 # analyze it with Nirvana
-dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR/GRCh37 -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
 ```
 
 # Running Nirvana
