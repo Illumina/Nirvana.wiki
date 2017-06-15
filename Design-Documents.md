@@ -22,6 +22,7 @@ This document contains all of the software design documents for the current Nirv
 
 * Nirvana JSON file formats (CNVs)
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormatCnv154.pdf)
+  * [Nirvana 1.6.2](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormatCnv162.pdf)
 
 * CNV JSON example
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/CnvExample154.json)
