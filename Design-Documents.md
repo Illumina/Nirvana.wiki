@@ -14,6 +14,7 @@ This document contains all of the software design documents for the current Nirv
 
 * Nirvana JSON file formats (small variants)
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormat154.pdf)
+  * [Nirvana 1.6.2](https://github.com/Illumina/Nirvana/wiki/design/NirvanaJsonFileFormat162.pdf)
 
 * Small variant JSON example
   * [Nirvana 1.5.4](https://github.com/Illumina/Nirvana/wiki/design/Example154.json)
