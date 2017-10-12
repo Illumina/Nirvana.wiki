@@ -100,7 +100,7 @@ The data used by Nirvana is largely publicly available, however some data source
 | **[Michael Strömberg](https://www.linkedin.com/in/michaelstromberg)** | **[Rajat Shuvro Roy](https://www.linkedin.com/in/rajatshuvro)** | **[Yu Jiang](https://www.linkedin.com/in/yu-jiang-87a06b3a)** |
 | _Project Lead_         | _Lead Developer_     | _Developer_       |
 
-| [[images/Julien.jpg]] | [[images/Haochen.jpg]] |
-| :-------------------: |:---------------------:|
-| **[Julien Lajugie](https://www.linkedin.com/in/julienlajugie)** | **[Haochen Li](https://www.linkedin.com/in/haochen-li-8310b054/)** |
-| _Lead Tester_      | _Tester_      |
+| [[images/Shuli.jpg]]  | [[images/Julien.jpg]] | [[images/Haochen.jpg]] |
+| :-------------------: | :-------------------: | :---------------------:|
+| **[Shuli Kang](https://www.linkedin.com/in/shulik/)** | **[Julien Lajugie](https://www.linkedin.com/in/julienlajugie)** | **[Haochen Li](https://www.linkedin.com/in/haochen-li-8310b054/)** |
+| _Developer_      | _Lead Tester_      | _Tester_      |
