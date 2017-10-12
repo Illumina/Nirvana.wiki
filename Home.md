@@ -14,10 +14,10 @@ Backronym: **NI**mble and **R**obust **VA**riant a**N**not**A**tor
 
 | Link                                                          | Description                                          |
 | --------------------------------------------------------------| -----------------------------------------------------|
-| [[Getting Started|Getting-Started]]                           | Everything you need to know about using Nirvana      |
+| [Getting Started](Getting-Started)                            | Everything you need to know about using Nirvana      |
 | [Release Notes](https://github.com/Illumina/Nirvana/releases) | Release notes for each build                         |
-| [[Design Documents|Design-Documents]]                         | Documentation on output file formats, etc.           |
-| [[Developer Guide|Developer-Guide]]                           | Development protocols and special build instructions |
+| [Design Documents](Design-Documents)                          | Documentation on output file formats, etc.           |
+| [Developer Guide](Developer-Guide)                            | Development protocols and special build instructions |
 
 ## What does Nirvana annotate?
 
