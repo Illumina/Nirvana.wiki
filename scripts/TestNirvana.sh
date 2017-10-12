@@ -4,22 +4,22 @@
 # In this example, we assume that the Cache, References, and SupplementaryDatabase
 # folders have been downloaded into the NIRVANA_ROOT folder.
 
-# In addition to downloading the Nirvana data files, make sure you have .NET Core 1.1
+# In addition to downloading the Nirvana data files, make sure you have .NET Core 2.0
 # installed on your computer:
 # https://www.microsoft.com/net/download/core
 
 NIRVANA_ROOT=~/Nirvana
-NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp1.1/Nirvana.dll
+NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
 
 CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/39
+SA_DIR=$DATA_DIR/SupplementaryDatabase/40
 REF_DIR=$DATA_DIR/References/5
 
 CACHE_TGZ=$DATA_DIR/v24.tar.gz
 REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_TGZ=$DATA_DIR/v39_GRCh37.tar.gz
-SD_GRCH38_TGZ=$DATA_DIR/v39_GRCh38.tar.gz
+SD_GRCH37_TGZ=$DATA_DIR/v40_GRCh37.tar.gz
+SD_GRCH38_TGZ=$DATA_DIR/v40_GRCh38.tar.gz
 
 CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
 SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
@@ -58,12 +58,12 @@ fi
 
 if [ ! -f $SD_GRCH37_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/39/v39_GRCh37.tar.gz"
+    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
 fi
 
 if [ ! -f $SD_GRCH38_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/39/v39_GRCh38.tar.gz"
+    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
 fi
 
 if [ ! -z "$URL_LIST" ]
