@@ -32,7 +32,7 @@ vds = vcfVds.nirvana('/Data/hail/nirvana.properties')
 ```
 Where **min_partitions** is the number of partitions used to load the VCF file. We get the best balance between throughput and scalability when setting it to 8 on our server, but the this may vary on your own machine.
 
-# Solve the out-of-memory issue when processing large VCF files
+## Solve the out-of-memory issue when processing large VCF files
 If you are running Spark in local mode and encounter the out-of-memory issue, the default memory limit can be changed by setting **spark.driver.memory** to a larger value. Simply adding the following line to the Spark properties file (**spark-defaults.conf** by default) would increase the memory used for the driver process to 45g:  
 
 `spark.driver.memory              45g`
