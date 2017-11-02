@@ -1,9 +1,9 @@
-# Install Hail framework  
+## Install Hail framework  
 
 Please refer to [Hail’s getting started page](https://hail.is/docs/stable/getting_started.html) for the details of installation. 
 
 
-# Prepare the properties file  
+## Prepare the properties file  
 
 The following things need to be specified in the properties file:  
 * The home directory of .NET Core  
@@ -21,7 +21,7 @@ hail.nirvana.supplementaryAnnotationDirectory=/data/nirvana/SupplementaryDatabas
 hail.nirvana.reference=/data/nirvana/References/5/Homo_sapiens.GRCh37.Nirvana.dat
 ```
 
-# Run Nirvana in Hail framework
+## Run Nirvana in Hail framework
 It is simple to call Nirvana from Hail. A Python example is given below:  
 ```
 from hail import *
