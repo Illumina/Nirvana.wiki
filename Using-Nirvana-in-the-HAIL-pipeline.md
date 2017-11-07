@@ -1,7 +1,7 @@
 ## Install Hail framework  
 ### Quick start (running Hail locally) 
 1. Ensure that [Java 8 JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) and [Python 2.7](https://www.python.org/download/releases/2.7/) is available on your computer.  
-2. Download [Spark 2.1.0 pre-built for Apache Hadoop 2.7 and later] and untar the package.  
+2. Download [Spark 2.1.0 pre-built for Apache Hadoop 2.7 and later](https://archive.apache.org/dist/spark/spark-2.1.0/spark-2.1.0-bin-hadoop2.7.tgz) and untar the package.  
 3. Download [Hail distribution for Spark 2.1.0](https://storage.googleapis.com/hail-common/distributions/0.1/Hail-0.1-2372f0ee9d52-Spark-2.1.0.zip) and unzip the package.
 4. Set up proper environment variables:
 ```
