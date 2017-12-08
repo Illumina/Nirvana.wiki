@@ -8,7 +8,7 @@ Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/downloa
 
 Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
 
-Here are the relative file sizes for each of the data sets (cache v24, SA v40):
+Here are the relative file sizes for each of the data sets (cache v24, SA v41):
 
 | Type  | Description              | Genome Assembly | Disk Space |
 |-------|--------------------------|-----------------|------------|
