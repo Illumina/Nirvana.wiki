@@ -18,10 +18,10 @@ Here are the relative file sizes for each of the data sets (cache v24, SA v41):
 | Cache | Ensembl                  | GRCh38          | 0.59 GB    |
 | Cache | RefSeq                   | GRCh38          | 0.40 GB    |
 | Cache | Both Ensembl & RefSeq    | GRCh38          | 0.96 GB    |
-| SA    | Supplementary annotation | GRCh37          | 10.3 GB    |
-| SA    | Supplementary annotation | GRCh38          | 10.4 GB    |
+| SA    | Supplementary annotation | GRCh37          | 19.5 GB    |
+| SA    | Supplementary annotation | GRCh38          | 19.5 GB    |
 
-For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 10.9 GB of disk space.
+For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 20.1 GB of disk space.
 
 ## Download Link
 
@@ -31,8 +31,8 @@ For the moment, our data files are located on the Box content management platfor
 |-------------------------------------------------------------------------------------|---------|-----------------|------------|
 | [Cache](https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
 | [References](https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
-| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh37.tar.gz) | 41 | GRCh37 | 9.3 GB |
-| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh38.tar.gz) | 41 | GRCh38 | 9.8 GB |
+| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh37.tar.gz) | 41 | GRCh37 | 19.5 GB |
+| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh38.tar.gz) | 41 | GRCh38 | 19.5 GB |
 
 At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 2.0.1, you would only need to download the cache files for v24 and the supplementary annotation files for v40.
 
