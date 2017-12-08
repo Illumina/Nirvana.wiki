@@ -13,13 +13,13 @@ NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
 
 CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/40
+SA_DIR=$DATA_DIR/SupplementaryDatabase/41
 REF_DIR=$DATA_DIR/References/5
 
 CACHE_TGZ=$DATA_DIR/v24.tar.gz
 REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_TGZ=$DATA_DIR/v40_GRCh37.tar.gz
-SD_GRCH38_TGZ=$DATA_DIR/v40_GRCh38.tar.gz
+SD_GRCH37_TGZ=$DATA_DIR/v41_GRCh37.tar.gz
+SD_GRCH38_TGZ=$DATA_DIR/v41_GRCh38.tar.gz
 
 CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
 SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
@@ -48,22 +48,22 @@ URL_LIST=""
 
 if [ ! -f $REF_TEST ]
 then
-	URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
+	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
 fi
 
 if [ ! -f $CACHE_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
 fi
 
 if [ ! -f $SD_GRCH37_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh37.tar.gz"
 fi
 
 if [ ! -f $SD_GRCH38_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh38.tar.gz"
 fi
 
 if [ ! -z "$URL_LIST" ]
