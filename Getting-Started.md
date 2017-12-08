@@ -111,22 +111,22 @@ URL_LIST=""
 
 if [ ! -f $REF_TEST ]
 then
-	URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
+	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
 fi
 
 if [ ! -f $CACHE_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
 fi
 
 if [ ! -f $SD_GRCH37_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
 fi
 
 if [ ! -f $SD_GRCH38_TEST ]
 then
-    URL_LIST="$URL_LIST https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
 fi
 
 if [ ! -z "$URL_LIST" ]
