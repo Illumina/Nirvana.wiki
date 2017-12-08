@@ -8,7 +8,7 @@ Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/downloa
 
 Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
 
-Here are the relative file sizes for each of the data sets (cache v24, SA v39):
+Here are the relative file sizes for each of the data sets (cache v24, SA v40):
 
 | Type  | Description              | Genome Assembly | Disk Space |
 |-------|--------------------------|-----------------|------------|
@@ -25,14 +25,14 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 ## Download Link
 
-For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files for v2.0.1 here: 
+For the moment, our data files are located on the Box content management platform. Please download the Nirvana data files for v2.0.3 here: 
 
 | Description/Link                                                                         | Version | Genome Assembly | Disk Space |
 |-------------------------------------------------------------------------------------|---------|-----------------|------------|
 | [Cache](https://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz) | 24      | GRCh37 & GRCh38 | 3.9 GB     |
 | [References](https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
-| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz) | 40 | GRCh37 | 9.3 GB |
-| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz) | 40 | GRCh38 | 9.8 GB |
+| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh37.tar.gz) | 41 | GRCh37 | 9.3 GB |
+| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/41/v41_GRCh38.tar.gz) | 41 | GRCh38 | 9.8 GB |
 
 At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 2.0.1, you would only need to download the cache files for v24 and the supplementary annotation files for v40.
 
@@ -42,6 +42,7 @@ At the moment, the versions for the reference, cache, and supplementary annotati
 | 1.5.4   | 5                 | 24            | 36         |
 | 1.6.2   | 5                 | 24            | 39         |
 | 2.0.1   | 5                 | 24            | 40         |
+| 2.0.3   | 5                 | 24            | 41         |
 
 # Quick Start
 
@@ -75,13 +76,13 @@ NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
 
 CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/40
+SA_DIR=$DATA_DIR/SupplementaryDatabase/41
 REF_DIR=$DATA_DIR/References/5
 
 CACHE_TGZ=$DATA_DIR/v24.tar.gz
 REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_TGZ=$DATA_DIR/v40_GRCh37.tar.gz
-SD_GRCH38_TGZ=$DATA_DIR/v40_GRCh38.tar.gz
+SD_GRCH37_TGZ=$DATA_DIR/v41_GRCh37.tar.gz
+SD_GRCH38_TGZ=$DATA_DIR/v41_GRCh38.tar.gz
 
 CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
 SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
