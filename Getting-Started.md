@@ -197,7 +197,7 @@ The following command-line specifies all of these parameters:
 
 ```Bash
 dotnet bin/Release/netcoreapp2.0/Nirvana.dll \
-     -c Cache/latest/GRCh37/Ensembl84 \
+     -c Cache/latest/GRCh37/Ensembl \
      --sd SupplementaryDatabase/latest/GRCh37 \
      -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
      -i Data/NA12878/NA12878.vcf \
