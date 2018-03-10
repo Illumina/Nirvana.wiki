@@ -75,34 +75,54 @@ brew install wget
 NIRVANA_ROOT=~/Nirvana
 NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
+NIRVANA_TAG=v2.0.4
 
-CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/41
-REF_DIR=$DATA_DIR/References/5
+# just change this to GRCh38 if you want to set everything up for hg38
+GENOME_ASSEMBLY=GRCh37
+SA_VERSION=43
+CACHE_VERSION=26
+REF_VERSION=5
 
-CACHE_TGZ=$DATA_DIR/v24.tar.gz
-REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_TGZ=$DATA_DIR/v41_GRCh37.tar.gz
-SD_GRCH38_TGZ=$DATA_DIR/v41_GRCh38.tar.gz
+CACHE_DIR=$DATA_DIR/Cache/$CACHE_VERSION/$GENOME_ASSEMBLY
+SA_DIR=$DATA_DIR/SupplementaryDatabase/$SA_VERSION
+REF_DIR=$DATA_DIR/References/$REF_VERSION
 
-CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
-SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
-SD_GRCH38_TEST=$SA_DIR/GRCh38/chr1.nsa
-REF_TEST=$REF_DIR/Homo_sapiens.GRCh37.Nirvana.dat
+CACHE_TGZ=$DATA_DIR/v${CACHE_VERSION}.tar.gz
+SA_TGZ=$DATA_DIR/v${SA_VERSION}_${GENOME_ASSEMBLY}.tar.gz
+REF_TGZ=$DATA_DIR/v${REF_VERSION}.tar.gz
 
-# download the Nirvana source
-if [ ! -d $NIRVANA_ROOT ]
-then
-    git clone https://github.com/Illumina/Nirvana.git $NIRVANA_ROOT
-fi
+CACHE_TEST=$CACHE_DIR/Ensembl.transcripts.ndb
+SA_TEST=$SA_DIR/$GENOME_ASSEMBLY/chr1.nsa
+REF_TEST=$REF_DIR/Homo_sapiens.${GENOME_ASSEMBLY}.Nirvana.dat
+SOURCE_TEST=$NIRVANA_ROOT/Nirvana.sln
 
-cd $NIRVANA_ROOT
+# =====================================================================
+
+YELLOW='\033[1;33m'
+RESET='\033[0m'
+
+echo -ne $YELLOW
+echo " _   _ _                             "
+echo "| \ | (_)                            "
+echo "|  \| |_ _ ____   ____ _ _ __   __ _ "
+echo "| . \` | | '__\ \ / / _\` | '_ \ / _\` |"
+echo "| |\  | | |   \ V / (_| | | | | (_| |"
+echo "|_| \_|_|_|    \_/ \__,_|_| |_|\__,_|"
+echo -e $RESET
 
 # create the data directories
-if [ ! -d Data ]
-then
-    mkdir -p Data/Cache Data/References $SA_DIR 
-fi
+create_dir() {
+    if [ ! -d $1 ]
+    then
+	mkdir -p $1
+    fi
+}
+
+create_dir $CACHE_DIR
+create_dir $REF_DIR
+create_dir $SA_DIR
+
+cd $NIRVANA_ROOT
 
 # ==============================
 # download all of the data files
@@ -110,31 +130,26 @@ fi
 
 URL_LIST=""
 
-if [ ! -f $REF_TEST ]
+if [ ! -f $REF_TEST ] && [ ! -f $REF_TGZ ]
 then
-	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
+	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v${REF_VERSION}.tar.gz"
 fi
 
-if [ ! -f $CACHE_TEST ]
+if [ ! -f $CACHE_TEST ] && [ ! -f $CACHE_TGZ ]
 then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v${CACHE_VERSION}.tar.gz"
 fi
 
-if [ ! -f $SD_GRCH37_TEST ]
+if [ ! -f $SA_TEST ] && [ ! -f $SA_TGZ ]
 then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
-fi
-
-if [ ! -f $SD_GRCH38_TEST ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
+    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/$SA_VERSION/v${SA_VERSION}_${GENOME_ASSEMBLY}.tar.gz"
 fi
 
 if [ ! -z "$URL_LIST" ]
 then
-	echo "- downloading data files in parallel... "
-	echo $URL_LIST | xargs -n 1 -P 8 wget -qcP Data
-	echo "finished."
+    echo -n "- downloading up to ~27 GB of data files in parallel (this will probably take a while)... "
+    echo $URL_LIST | xargs -n 1 -P 8 wget -qcP Data
+    echo "finished."
 fi
 
 # =====================
@@ -142,20 +157,30 @@ fi
 # =====================
 
 unpack_file() {
-	if [ -f $3 ]
-	then
-		echo "- unpacking $1 files:"
-		pushd $2
-		tar xfz $3
-		popd
-		rm $3
-	fi
+    if [ ! -f $4 ]
+    then
+	pushd $2 > /dev/null
+	echo -n "- unpacking $1 files... "
+	tar xfz $3
+	echo "finished."
+	popd > /dev/null
+	rm $3
+    fi
 }
 
-unpack_file "reference" $DATA_DIR $REF_TGZ
-unpack_file "cache" $DATA_DIR $CACHE_TGZ
-unpack_file "supplementary annotation GRCh37" $SA_DIR $SD_GRCH37_TGZ
-unpack_file "supplementary annotation GRCh38" $SA_DIR $SD_GRCH38_TGZ
+unpack_file "reference" $DATA_DIR $REF_TGZ $REF_TEST
+unpack_file "cache" $DATA_DIR $CACHE_TGZ $CACHE_TEST
+unpack_file "supplementary annotation $GENOME_ASSEMBLY" $SA_DIR $SA_TGZ $SA_TEST
+
+# download the Nirvana source
+if [ ! -f $SOURCE_TEST ]
+then
+    # need to dance a little bit since git will complain this is a non-empty directory
+    git init
+    git remote add origin https://github.com/Illumina/Nirvana.git
+    git fetch
+    git checkout $NIRVANA_TAG
+fi
 
 # =============
 # build Nirvana
@@ -163,10 +188,9 @@ unpack_file "supplementary annotation GRCh38" $SA_DIR $SD_GRCH38_TGZ
 
 if [ ! -f $NIRVANA_BIN ]
 then
-    pushd Nirvana
-    dotnet restore
+    pushd Nirvana > /dev/null
     dotnet build -c Release
-    popd
+    popd > /dev/null
 fi
 
 # ==============================
@@ -180,7 +204,7 @@ then
 fi
 
 # analyze it with Nirvana
-dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR/GRCh37 -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl --sd $SA_DIR/$GENOME_ASSEMBLY -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
 ```
 
 # Running Nirvana
