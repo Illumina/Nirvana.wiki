@@ -31,8 +31,8 @@ Please download the Nirvana data files for v2.0.4 here:
 |-------------------------------------------------------------------------------------|---------|-----------------|------------|
 | [Cache](https://illumina-annotation.s3.amazonaws.com/Cache/v26.tar.gz) | 26      | GRCh37 & GRCh38 | 4.3 GB     |
 | [References](https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
-| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/44/v44_GRCh37.tar.gz) | 43 | GRCh37 | 21.0 GB |
-| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/44/v44_GRCh38.tar.gz) | 43 | GRCh38 | 23.8 GB |
+| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/44/v44_GRCh37.tar.gz) | 44 | GRCh37 | 21.0 GB |
+| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/44/v44_GRCh38.tar.gz) | 44 | GRCh38 | 23.8 GB |
 
 At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 2.0.1, you would only need to download the cache files for v24 and the supplementary annotation files for v40.
 
