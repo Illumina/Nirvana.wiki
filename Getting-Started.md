@@ -76,11 +76,11 @@ brew install wget
 NIRVANA_ROOT=~/Nirvana
 NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
 DATA_DIR=$NIRVANA_ROOT/Data
-NIRVANA_TAG=v2.0.4
+NIRVANA_TAG=v2.0.5
 
 # just change this to GRCh38 if you want to set everything up for hg38
 GENOME_ASSEMBLY=GRCh37
-SA_VERSION=43
+SA_VERSION=44
 CACHE_VERSION=26
 REF_VERSION=5
 
