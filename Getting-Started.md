@@ -25,7 +25,7 @@ For example, if you're only interested in using Ensembl transcripts with GRCh37 
 
 ## Download Link
 
-Please download the Nirvana data files for v2.0.4 here: 
+Please download the Nirvana data files for v2.0.5 here: 
 
 | Description/Link                                                                         | Version | Genome Assembly | Disk Space |
 |-------------------------------------------------------------------------------------|---------|-----------------|------------|
