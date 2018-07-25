@@ -1,7 +1,7 @@
 All of the following dependencies have been included in this repository.
 
 | Name                                                         | License   | Notes |
-|--------------------------------------------------------------|:---------:|:-----:|
+|--------------------------------------------------------------|:---------:|-------|
 | [Json.NET](https://www.newtonsoft.com/json)                  | MIT       | Used in JASIX utility |
 | [lz4](https://github.com/lz4/lz4)                            | BSD       | Used in BlockCompression library |
 | [NDesk.Options](http://www.ndesk.org/Options)                | MIT/X11   | Used in CommandLine library |
