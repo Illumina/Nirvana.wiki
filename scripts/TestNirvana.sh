@@ -8,29 +8,20 @@
 # installed on your computer:
 # https://www.microsoft.com/net/download/core
 
-NIRVANA_ROOT=~/Nirvana
-NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
+TOP_DIR=~
+NIRVANA_ROOT=$TOP_DIR/Nirvana
+NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.1/Nirvana.dll
+DOWNLOADER_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.1/Downloader.dll
 DATA_DIR=$NIRVANA_ROOT/Data
-NIRVANA_TAG=v2.0.4
+NIRVANA_TAG=v3.5.0
 
 # just change this to GRCh38 if you want to set everything up for hg38
 GENOME_ASSEMBLY=GRCh37
-SA_VERSION=43
-CACHE_VERSION=26
-REF_VERSION=5
 
-CACHE_DIR=$DATA_DIR/Cache/$CACHE_VERSION/$GENOME_ASSEMBLY
-SA_DIR=$DATA_DIR/SupplementaryDatabase/$SA_VERSION
-REF_DIR=$DATA_DIR/References/$REF_VERSION
-
-CACHE_TGZ=$DATA_DIR/v${CACHE_VERSION}.tar.gz
-SA_TGZ=$DATA_DIR/v${SA_VERSION}_${GENOME_ASSEMBLY}.tar.gz
-REF_TGZ=$DATA_DIR/v${REF_VERSION}.tar.gz
-
-CACHE_TEST=$CACHE_DIR/Ensembl.transcripts.ndb
-SA_TEST=$SA_DIR/$GENOME_ASSEMBLY/chr1.nsa
+SA_DIR=$DATA_DIR/SupplementaryAnnotation/$GENOME_ASSEMBLY
+REF_DIR=$DATA_DIR/References
+CACHE_DIR=$DATA_DIR/Cache/$GENOME_ASSEMBLY
 REF_TEST=$REF_DIR/Homo_sapiens.${GENOME_ASSEMBLY}.Nirvana.dat
-SOURCE_TEST=$NIRVANA_ROOT/Nirvana.sln
 
 # =====================================================================
 
@@ -54,67 +45,39 @@ create_dir() {
     fi
 }
 
-create_dir $CACHE_DIR
-create_dir $REF_DIR
-create_dir $SA_DIR
+# silence pushd and popd
+pushd () {
+    command pushd "$@" > /dev/null
+}
 
-cd $NIRVANA_ROOT
+popd () {
+    command popd "$@" > /dev/null
+}
 
-# ==============================
-# download all of the data files
-# ==============================
+download() {
+    FILENAME=$1
+    TOP_URL=$2
+    LOCAL_PATH=$SA_DIR/$FILENAME
 
-URL_LIST=""
-
-if [ ! -f $REF_TEST ] && [ ! -f $REF_TGZ ]
-then
-	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v${REF_VERSION}.tar.gz"
-fi
-
-if [ ! -f $CACHE_TEST ] && [ ! -f $CACHE_TGZ ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v${CACHE_VERSION}.tar.gz"
-fi
-
-if [ ! -f $SA_TEST ] && [ ! -f $SA_TGZ ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/$SA_VERSION/v${SA_VERSION}_${GENOME_ASSEMBLY}.tar.gz"
-fi
-
-if [ ! -z "$URL_LIST" ]
-then
-    echo -n "- downloading up to ~27 GB of data files in parallel (this will probably take a while)... "
-    echo $URL_LIST | xargs -n 1 -P 8 wget -qcP Data
-    echo "finished."
-fi
-
-# =====================
-# unpack the data files
-# =====================
-
-unpack_file() {
-    if [ ! -f $4 ]
+    if [ ! -f  $LOCAL_PATH ]
     then
-	pushd $2 > /dev/null
-	echo -n "- unpacking $1 files... "
-	tar xfz $3
-	echo "finished."
-	popd > /dev/null
-	rm $3
+	echo "- downloading $FILENAME"
+	pushd $SA_DIR
+	curl -s -O http://d24njugtyo9gfs.cloudfront.net/$TOP_URL/$GENOME_ASSEMBLY/$FILENAME
+	popd
     fi
 }
 
-unpack_file "reference" $DATA_DIR $REF_TGZ $REF_TEST
-unpack_file "cache" $DATA_DIR $CACHE_TGZ $CACHE_TEST
-unpack_file "supplementary annotation $GENOME_ASSEMBLY" $SA_DIR $SA_TGZ $SA_TEST
 
-# download the Nirvana source
-if [ ! -f $SOURCE_TEST ]
+# ==================================
+# clone the Nirvana repo (if needed)
+# ==================================
+
+pushd $TOP_DIR
+
+if [ ! -d $NIRVANA_ROOT ]
 then
-    # need to dance a little bit since git will complain this is a non-empty directory
-    git init
-    git remote add origin https://github.com/Illumina/Nirvana.git
-    git fetch
+    git clone https://github.com/Illumina/Nirvana.git
     git checkout $NIRVANA_TAG
 fi
 
@@ -122,11 +85,22 @@ fi
 # build Nirvana
 # =============
 
+pushd $NIRVANA_ROOT
+
 if [ ! -f $NIRVANA_BIN ]
 then
-    pushd Nirvana > /dev/null
     dotnet build -c Release
-    popd > /dev/null
+fi
+
+# ==============================
+# download all of the data files
+# ==============================
+
+# download the Nirvana source
+if [ ! -f $REF_TEST ]
+then
+    create_dir $DATA_DIR
+    dotnet $DOWNLOADER_BIN --ga $GENOME_ASSEMBLY --out $DATA_DIR
 fi
 
 # ==============================
@@ -136,8 +110,11 @@ fi
 # download a test vcf file
 if [ ! -f HiSeq.10000.vcf ]
 then
-    wget https://github.com/samtools/htsjdk/raw/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
+    curl -O https://raw.githubusercontent.com/samtools/htsjdk/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
 fi
 
 # analyze it with Nirvana
-dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl --sd $SA_DIR/$GENOME_ASSEMBLY -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet $NIRVANA_BIN -c $CACHE_DIR/Both --sd $SA_DIR -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+
+popd
+popd
