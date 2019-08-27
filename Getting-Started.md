@@ -2,48 +2,11 @@
 
 Nirvana is written in C# using [.NET Core](https://www.microsoft.com/net/download/core) (an amazing runtime environment that currently runs on Windows, Linux, Mac OS X, and in Docker images). Once .NET Core has been downloaded, all you need to do is grab the source, compile it, and grab the data files.
 
-**NOTE:** Nirvana 2.0.4 uses .NET Core 2.0 or later. Please make sure that you have the most current runtime from the [.NET Core 2.0 downloads](https://www.microsoft.com/net/download/core) page.
+**NOTE:** Nirvana 3.5.0 uses .NET Core 2.1 or later. Please make sure that you have the most current runtime from the [.NET Core 2.1 downloads](https://www.microsoft.com/net/download/core) page.
 
 # Downloading the data files
 
-Nirvana uses two different sets of files, **cache files** and **supplementary annotation** files. Cache files contain all the gene models and data that's associated with them, such as protein function prediction methods like SIFT and PolyPhen. The cache files are used by the core annotation engine. Supplementary annotation files contain data from external data sources such as the 1000 Genomes Project, dbSNP, ClinVar, etc.
-
-Here are the relative file sizes for each of the data sets (cache v26, SA v43):
-
-| Type  | Description              | Genome Assembly | Disk Space |
-|-------|--------------------------|-----------------|------------|
-| Cache | Ensembl                  | GRCh37          | 0.58 GB    |
-| Cache | RefSeq                   | GRCh37          | 0.39 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh37          | 0.99 GB    |
-| Cache | Ensembl                  | GRCh38          | 0.59 GB    |
-| Cache | RefSeq                   | GRCh38          | 0.40 GB    |
-| Cache | Both Ensembl & RefSeq    | GRCh38          | 1.03 GB    |
-| SA    | Supplementary annotation | GRCh37          | 22.1 GB    |
-| SA    | Supplementary annotation | GRCh38          | 24.8 GB    |
-
-For example, if you're only interested in using Ensembl transcripts with GRCh37 and in supplementary annotations, you would need 22.7 GB of disk space.
-
-## Download Link
-
-Please download the Nirvana data files for v2.0.4 here: 
-
-| Description/Link                                                                         | Version | Genome Assembly | Disk Space |
-|-------------------------------------------------------------------------------------|---------|-----------------|------------|
-| [Cache](https://illumina-annotation.s3.amazonaws.com/Cache/v26.tar.gz) | 26      | GRCh37 & GRCh38 | 4.3 GB     |
-| [References](https://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz) | 5 | GRCh37 & GRCh38 | 1.3 GB | 
-| [SupplementaryDatabase GRCh37](https://illumina-annotation.s3.amazonaws.com/SA/43/v43_GRCh37.tar.gz) | 43 | GRCh37 | 21.0 GB |
-| [SupplementaryDatabase GRCh38](https://illumina-annotation.s3.amazonaws.com/SA/43/v43_GRCh38.tar.gz) | 43 | GRCh38 | 23.8 GB |
-
-At the moment, the versions for the reference, cache, and supplementary annotation database files are tightly coupled with the Nirvana release version. I.e. when running Nirvana 2.0.1, you would only need to download the cache files for v24 and the supplementary annotation files for v40.
-
-| Release | Reference version | Cache version | SA version |
-|---------|-------------------|---------------|------------|
-| 1.4.2   | 5                 | 22            | 32.4       |
-| 1.5.4   | 5                 | 24            | 36         |
-| 1.6.2   | 5                 | 24            | 39         |
-| 2.0.1   | 5                 | 24            | 40         |
-| 2.0.3   | 5                 | 24            | 41         |
-| 2.0.4   | 5                 | 26            | 43         |
+Nirvana now includes a downloader that automates the process of downloading the files from S3.
 
 # Quick Start
 
@@ -53,13 +16,7 @@ The following script contains all the details required to download Nirvana, comp
 |--------------------------------------------------------------------------------------------------|------------|
 | [TestNirvana.sh](https://raw.githubusercontent.com/wiki/Illumina/Nirvana/scripts/TestNirvana.sh) | 4 KB       |
 
-We have verified that Nirvana works on Windows, Linux, and Mac OS X. **NOTE:** Mac OS X users may need to install wget via [brew](http://brew.sh/):
-
-```Bash
-brew install wget
-```
-
-.NET core binaries are also available on [our Releases page](https://github.com/Illumina/Nirvana/releases).
+We have verified that Nirvana works on Windows (Git Bash), Linux, and Mac OS X.
 
 ```Bash
 #!/bin/bash
@@ -72,101 +29,99 @@ brew install wget
 # installed on your computer:
 # https://www.microsoft.com/net/download/core
 
-NIRVANA_ROOT=~/Nirvana
-NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.0/Nirvana.dll
+TOP_DIR=~
+NIRVANA_ROOT=$TOP_DIR/Nirvana
+NIRVANA_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.1/Nirvana.dll
+DOWNLOADER_BIN=$NIRVANA_ROOT/bin/Release/netcoreapp2.1/Downloader.dll
 DATA_DIR=$NIRVANA_ROOT/Data
+NIRVANA_TAG=v3.5.0
 
-CACHE_DIR=$DATA_DIR/Cache/24/GRCh37
-SA_DIR=$DATA_DIR/SupplementaryDatabase/41
-REF_DIR=$DATA_DIR/References/5
+# just change this to GRCh38 if you want to set everything up for hg38
+GENOME_ASSEMBLY=GRCh37
 
-CACHE_TGZ=$DATA_DIR/v24.tar.gz
-REF_TGZ=$DATA_DIR/v5.tar.gz
-SD_GRCH37_TGZ=$DATA_DIR/v41_GRCh37.tar.gz
-SD_GRCH38_TGZ=$DATA_DIR/v41_GRCh38.tar.gz
+SA_DIR=$DATA_DIR/SupplementaryAnnotation/$GENOME_ASSEMBLY
+REF_DIR=$DATA_DIR/References
+CACHE_DIR=$DATA_DIR/Cache/$GENOME_ASSEMBLY
+REF_TEST=$REF_DIR/Homo_sapiens.${GENOME_ASSEMBLY}.Nirvana.dat
 
-CACHE_TEST=$CACHE_DIR/Ensembl84.transcripts.ndb
-SD_GRCH37_TEST=$SA_DIR/GRCh37/chr1.nsa
-SD_GRCH38_TEST=$SA_DIR/GRCh38/chr1.nsa
-REF_TEST=$REF_DIR/Homo_sapiens.GRCh37.Nirvana.dat
+# =====================================================================
 
-# download the Nirvana source
-if [ ! -d $NIRVANA_ROOT ]
-then
-    git clone https://github.com/Illumina/Nirvana.git $NIRVANA_ROOT
-fi
+YELLOW='\033[1;33m'
+RESET='\033[0m'
 
-cd $NIRVANA_ROOT
+echo -ne $YELLOW
+echo " _   _ _                             "
+echo "| \ | (_)                            "
+echo "|  \| |_ _ ____   ____ _ _ __   __ _ "
+echo "| . \` | | '__\ \ / / _\` | '_ \ / _\` |"
+echo "| |\  | | |   \ V / (_| | | | | (_| |"
+echo "|_| \_|_|_|    \_/ \__,_|_| |_|\__,_|"
+echo -e $RESET
 
 # create the data directories
-if [ ! -d Data ]
+create_dir() {
+    if [ ! -d $1 ]
+    then
+        mkdir -p $1
+    fi
+}
+
+# silence pushd and popd
+pushd () {
+    command pushd "$@" > /dev/null
+}
+
+popd () {
+    command popd "$@" > /dev/null
+}
+
+download() {
+    FILENAME=$1
+    TOP_URL=$2
+    LOCAL_PATH=$SA_DIR/$FILENAME
+
+    if [ ! -f  $LOCAL_PATH ]
+    then
+        echo "- downloading $FILENAME"
+        pushd $SA_DIR
+        curl -s -O http://d24njugtyo9gfs.cloudfront.net/$TOP_URL/$GENOME_ASSEMBLY/$FILENAME
+        popd
+    fi
+}
+
+
+# ==================================
+# clone the Nirvana repo (if needed)
+# ==================================
+
+pushd $TOP_DIR
+
+if [ ! -d $NIRVANA_ROOT ]
 then
-    mkdir -p Data/Cache Data/References $SA_DIR 
+    git clone https://github.com/Illumina/Nirvana.git
+    git checkout $NIRVANA_TAG
+fi
+
+# =============
+# build Nirvana
+# =============
+
+pushd $NIRVANA_ROOT
+
+if [ ! -f $NIRVANA_BIN ]
+then
+    dotnet build -c Release
 fi
 
 # ==============================
 # download all of the data files
 # ==============================
 
-URL_LIST=""
-
+# download the Nirvana source
 if [ ! -f $REF_TEST ]
 then
-	URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/References/v5.tar.gz"
-fi
-
-if [ ! -f $CACHE_TEST ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/Cache/v24.tar.gz"
-fi
-
-if [ ! -f $SD_GRCH37_TEST ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh37.tar.gz"
-fi
-
-if [ ! -f $SD_GRCH38_TEST ]
-then
-    URL_LIST="$URL_LIST http://illumina-annotation.s3.amazonaws.com/SA/40/v40_GRCh38.tar.gz"
-fi
-
-if [ ! -z "$URL_LIST" ]
-then
-	echo "- downloading data files in parallel... "
-	echo $URL_LIST | xargs -n 1 -P 8 wget -qcP Data
-	echo "finished."
-fi
-
-# =====================
-# unpack the data files
-# =====================
-
-unpack_file() {
-	if [ -f $3 ]
-	then
-		echo "- unpacking $1 files:"
-		pushd $2
-		tar xfz $3
-		popd
-		rm $3
-	fi
-}
-
-unpack_file "reference" $DATA_DIR $REF_TGZ
-unpack_file "cache" $DATA_DIR $CACHE_TGZ
-unpack_file "supplementary annotation GRCh37" $SA_DIR $SD_GRCH37_TGZ
-unpack_file "supplementary annotation GRCh38" $SA_DIR $SD_GRCH38_TGZ
-
-# =============
-# build Nirvana
-# =============
-
-if [ ! -f $NIRVANA_BIN ]
-then
-    pushd Nirvana
-    dotnet restore
-    dotnet build -c Release
-    popd
+    create_dir $DATA_DIR
+    dotnet $DOWNLOADER_BIN --ga $GENOME_ASSEMBLY --out $DATA_DIR
 fi
 
 # ==============================
@@ -176,11 +131,14 @@ fi
 # download a test vcf file
 if [ ! -f HiSeq.10000.vcf ]
 then
-    wget https://github.com/samtools/htsjdk/raw/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
+    curl -O https://raw.githubusercontent.com/samtools/htsjdk/master/src/test/resources/htsjdk/variant/HiSeq.10000.vcf
 fi
 
 # analyze it with Nirvana
-dotnet $NIRVANA_BIN -c $CACHE_DIR/Ensembl84 --sd $SA_DIR/GRCh37 -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+dotnet $NIRVANA_BIN -c $CACHE_DIR/Both --sd $SA_DIR -r $REF_TEST -i HiSeq.10000.vcf -o HiSeq.10000.annotated
+
+popd
+popd
 ```
 
 # Running Nirvana
