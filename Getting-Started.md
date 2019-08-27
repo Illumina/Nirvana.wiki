@@ -155,9 +155,9 @@ The following command-line specifies all of these parameters:
 
 ```Bash
 dotnet bin/Release/netcoreapp2.1/Nirvana.dll \
-     -c /e/Temp/Nirvana/Data/Cache/GRCh37/Both \
-     --sd /e/Temp/Nirvana/Data/SupplementaryAnnotation/GRCh37 \
-     -r /e/Temp/Nirvana/Data/References/Homo_sapiens.GRCh37.Nirvana.dat \
+     -c Data/Cache/GRCh37/Both \
+     --sd Data/SupplementaryAnnotation/GRCh37 \
+     -r Data/References/Homo_sapiens.GRCh37.Nirvana.dat \
      -i HiSeq.10000.vcf \
      -o HiSeq.10000.annotated
 ```
