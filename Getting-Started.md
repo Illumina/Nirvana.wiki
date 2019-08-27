@@ -154,12 +154,12 @@ Once you have downloaded the data sets, all you need to do is specify the follow
 The following command-line specifies all of these parameters:
 
 ```Bash
-dotnet bin/Release/netcoreapp2.0/Nirvana.dll \
-     -c Cache/latest/GRCh37/Ensembl \
-     --sd SupplementaryDatabase/latest/GRCh37 \
-     -r References/latest/Homo_sapiens.GRCh37.Nirvana.dat \
-     -i Data/NA12878/NA12878.vcf \
-     -o NA12878
+dotnet bin/Release/netcoreapp2.1/Nirvana.dll \
+     -c /e/Temp/Nirvana/Data/Cache/GRCh37/Both \
+     --sd /e/Temp/Nirvana/Data/SupplementaryAnnotation/GRCh37 \
+     -r /e/Temp/Nirvana/Data/References/Homo_sapiens.GRCh37.Nirvana.dat \
+     -i HiSeq.10000.vcf \
+     -o HiSeq.10000.annotated
 ```
 
 When running Nirvana, performance metrics are shown as it evaluates each chromosome in the input VCF file:
